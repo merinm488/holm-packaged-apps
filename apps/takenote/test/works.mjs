@@ -1,0 +1,92 @@
+import { at, visitor, people, until, ok, finish } from '../../../scripts/browser.mjs'
+
+const app = 'takenote'
+const [asha, ben] = people(app)
+const guest = await visitor(app)
+await guest.goto(at(app, '/app'))
+const avatar = (page) => page.getByLabel('Account menu')
+const account = (page) => page.getByRole('navigation', { name: 'Account', exact: true })
+const signIn = () => account(guest).getByRole('link', { name: 'Sign in', exact: true })
+async function checkHover(item, label) {
+  await item.hover()
+  ok(await item.evaluate((row) => {
+    const panel = row.closest('nav')
+    const bounds = panel.getBoundingClientRect()
+    const { paddingLeft, paddingRight } = getComputedStyle(panel)
+    const { left, right } = row.getBoundingClientRect()
+    return row.matches(':hover') && left >= bounds.left + parseFloat(paddingLeft) && right <= bounds.right - parseFloat(paddingRight)
+  }), label + ' hover highlight stays inside the account menu')
+}
+await avatar(guest).press('Enter')
+await signIn().waitFor()
+await signIn().press('Escape')
+ok(!(await signIn().isVisible()) && await avatar(guest).evaluate((el) => el === document.activeElement), 'Escape closes the menu and restores focus to the avatar')
+await avatar(guest).click()
+await checkHover(signIn(), 'Sign in')
+await signIn().click()
+await guest.waitForURL((url) => url.pathname === '/auth/login')
+ok(new URL(guest.url()).searchParams.get('redirect') === '/app', 'landing avatar opens the standard Holm sign-in page with a return to the editor')
+ok((await guest.request.get(at(app, '/api/sync'))).status() === 401, 'signed-out visitors cannot read notes')
+
+const a = await visitor(app, asha.session)
+const b = await visitor(app, ben.session)
+const secondTab = await visitor(app, asha.session)
+const editor = (page) => page.locator('.CodeMirror')
+const workspace = async (page) => (await page.request.get(at(app, '/api/sync'))).json()
+const title = 'Trail plan for Saturday'
+const body = 'Meet at the visitor center.'
+const note = '# ' + title + '\n\n' + body + '\n\n![Sample image](https://example.com/never-load.png)'
+
+await a.goto(at(app, '/app'))
+await editor(a).waitFor()
+await a.getByTestId('sidebar-action-create-new-note').click()
+await editor(a).click()
+await a.keyboard.insertText(note)
+await until(async () => (await workspace(a)).notes.some(({ text }) => text === note), 'writing a note saves it without a manual sync')
+
+await secondTab.goto(at(app, '/app'))
+await secondTab.getByText(title, { exact: true }).click()
+await until(async () => (await editor(secondTab).innerText()).includes(body), 'another browser profile for the same member opens the saved note')
+
+await a.locator('.note-menu-bar nav').first().getByRole('button').first().click()
+await a.getByRole('heading', { name: title }).waitFor()
+ok(await a.getByText('Sample image', { exact: true }).isVisible(), 'Markdown renders a heading and image alt text without fetching the image')
+
+await b.goto(at(app, '/app'))
+await editor(b).waitFor()
+ok(!(await workspace(b)).notes.some(({ text }) => text === note), 'a different member cannot read the saved note')
+ok(!(await b.getByText(title, { exact: true }).isVisible()), 'the other member has a separate editor workspace')
+
+await a.getByTestId('sidebar-action-create-new-note').click()
+await editor(a).click()
+await a.keyboard.insertText('A newer note from the first tab')
+await until(async () => (await workspace(a)).notes.some(({ text }) => text === 'A newer note from the first tab'), 'first tab saves a newer revision')
+await editor(secondTab).click()
+await secondTab.keyboard.press('End')
+await secondTab.keyboard.insertText(' A change in the older tab.')
+await secondTab.getByRole('alert').filter({ hasText: 'Another tab or device saved newer changes' }).waitFor()
+await secondTab.getByRole('button', { name: 'Download notes' }).waitFor()
+ok((await workspace(a)).notes.some(({ text }) => text === note), 'a stale write cannot overwrite saved notes')
+
+await b.goto(at(app))
+await avatar(b).click()
+ok(await avatar(b).locator('img').isVisible(), 'the signed-in landing menu uses the member avatar')
+await checkHover(account(b).getByRole('link', { name: 'Account', exact: true }), 'Landing Account')
+await checkHover(account(b).getByRole('button', { name: 'Sign out' }), 'Landing Sign out')
+await account(b).getByRole('link', { name: 'Open notes' }).click()
+await editor(b).waitFor()
+await avatar(b).click()
+const sidebarSignOut = account(b).getByRole('button', { name: 'Sign out' })
+await checkHover(account(b).getByRole('link', { name: 'Account', exact: true }), 'Sidebar Account')
+await checkHover(sidebarSignOut, 'Sidebar Sign out')
+await sidebarSignOut.click()
+await b.waitForURL(at(app))
+await avatar(b).click()
+await account(b).getByRole('link', { name: 'Sign in', exact: true }).waitFor()
+ok((await b.request.get(at(app, '/api/sync'))).status() === 401, 'signing out from the editor ends access to the member workspace')
+
+await a.goto(at(app))
+await avatar(a).click()
+await account(a).getByRole('button', { name: 'Sign out' }).click()
+await until(async () => (await a.request.get(at(app, '/api/sync'))).status() === 401, 'signing out from the landing page also ends access')
+await finish()

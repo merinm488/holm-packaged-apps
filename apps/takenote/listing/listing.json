@@ -1,0 +1,17 @@
+{
+  "subtitle": "Plain-text notes with Markdown preview",
+  "category": "Productivity",
+  "description": "Write notes in a plain-text editor with a Markdown preview. Organize them with categories and favorites, search your workspace, and download your notes as Markdown.",
+  "access": "Anyone can view the landing page. Sign in with Holm to use the editor. Each member has a private workspace on this Holm node; other members cannot see it.",
+  "whatsNew": "First Holm package. Notes are saved to your Holm account instead of a GitHub repository.",
+  "screenshots": [
+    {
+      "file": "editor.png",
+      "alt": "TakeNote showing a sample weekend trail plan in Markdown preview."
+    },
+    {
+      "file": "landing.png",
+      "alt": "TakeNote landing page with the top-right avatar menu open to Sign in."
+    }
+  ]
+}

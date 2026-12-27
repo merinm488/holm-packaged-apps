@@ -1,0 +1,17 @@
+.holm-sidebar { display: flex; flex-direction: column; height: 100%; color: #eee; background: #2d2d2d; }
+.holm-sidebar > .app-sidebar { flex: 1; min-height: 0; height: auto; }
+.holm-landing-page { position: relative; }
+.holm-account-landing { position: absolute; top: 20px; right: clamp(16px, 3vw, 40px); z-index: 20; }
+.holm-account-sidebar { position: relative; padding: 10px 12px; border-top: 1px solid #444; }
+.holm-account summary { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; list-style: none; border: 1px solid #dce1e8; border-radius: 50%; color: #404040; background: #fff; cursor: pointer; }
+.holm-account summary::-webkit-details-marker { display: none; }
+.holm-account summary img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.holm-account summary:focus-visible, .holm-account-panel :focus-visible { outline: 2px solid #5183f5; outline-offset: 2px; }
+.holm-account-panel { position: absolute; z-index: 20; box-sizing: border-box; min-width: 176px; max-width: calc(100vw - 32px); padding: 8px; border: 1px solid #dce1e8; border-radius: 8px; color: #222; background: #fff; box-shadow: 0 8px 24px rgba(25, 35, 50, 0.15); text-align: left; }
+.holm-account-landing .holm-account-panel { top: calc(100% + 8px); right: 0; }
+.holm-account-sidebar .holm-account-panel { bottom: calc(100% + 4px); left: 8px; }
+.holm-account-panel a, .holm-account-panel button { display: block; box-sizing: border-box; width: 100%; padding: 6px 8px; border: 0; border-radius: 4px; text-align: left; color: #222; background: transparent; }
+.holm-account-panel a:hover, .holm-account-panel button:hover { color: #222; background: #f4f6f9; }
+.holm-account-name { display: block; padding: 6px 8px; margin-bottom: 4px; border-bottom: 1px solid #eee; font-size: 0.85rem; overflow-wrap: anywhere; }
+.holm-save-status { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+.holm-save-status [role='alert'] { max-width: 42vw; overflow-wrap: anywhere; }

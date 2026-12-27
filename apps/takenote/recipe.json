@@ -1,0 +1,51 @@
+{
+  "app": "takenote",
+  "version": "0.7.2-holm.1",
+  "title": "TakeNote",
+  "description": "Write, organize, and preview plain-text and Markdown notes.",
+  "themeColor": "#5183f5",
+  "upstream": {
+    "name": "TakeNote",
+    "maker": "Tania Rascia and contributors",
+    "repo": "https://github.com/taniarascia/takenote",
+    "tag": "v0.7.2",
+    "commit": "8512c1c980b83c593d4e0d9ef2ca63bb9e757447",
+    "license": "MIT"
+  },
+  "changes": "Replaces GitHub sign-in and repository sync with Holm sign-in and private note storage. Disables image loading in Markdown previews.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/landing-route.tsx": ".holm-build/landing-route.tsx",
+      "build/tooling/package.json": ".holm-build/tooling/package.json",
+      "build/tooling/package-lock.json": ".holm-build/tooling/package-lock.json",
+      "build/bundle.mjs": ".holm-build/bundle.mjs",
+      "build/polyfills.mjs": ".holm-build/polyfills.mjs",
+      "build/sagas.ts": ".holm-build/sagas.ts",
+      "build/transport.mjs": ".holm-build/transport.mjs",
+      "build/account.tsx": ".holm-build/account.tsx",
+      "build/account.css": ".holm-build/account.css",
+      "build/markdown.tsx": ".holm-build/markdown.tsx",
+      "build/status.tsx": ".holm-build/status.tsx",
+      "overlay/api/workspace.js": ".holm-build/workspace.mjs",
+      "build/sync.ts": ".holm-build/sync.ts"
+    },
+    "run": [
+      "npx --yes npm@6.14.18 ci --ignore-scripts --no-audit --no-fund",
+      "npm ci --prefix .holm-build/tooling --ignore-scripts --no-audit --no-fund",
+      "node .holm-build/bundle.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-web",
+      "to": "web"
+    }
+  ],
+  "forbid": [
+    "github.com/login/oauth",
+    "api.github.com",
+    "takenote.dev",
+    "service-worker.js"
+  ]
+}

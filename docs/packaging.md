@@ -6,7 +6,7 @@ This independent repository follows the [official `holmhq/packaged-apps` guide](
 
 - Use Node 22 or newer, Git, and the Holm CLI.
 - Pick a permissively licensed app with a numbered upstream release.
-- Start one branch per app from the latest `main`. Replace the placeholders before running the commands:
+- Develop each app on a `package/<name>` branch from the latest `main`. Replace the placeholders before running the commands:
 
 ```sh
 git switch main
@@ -46,15 +46,17 @@ holm license show
 HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "<name>"
 ```
 
+After review and verification, merge the recipe into `main` and link its `apps/<name>/` folder from the main README table. Keep fetched source and built files out of Git.
+
 ## Repository shape
 
 ```text
-README.md        # App table with branch links and live previews
-apps/<name>/     # Recipe, Holm adapter, tests, and listing assets on package/<name>
+README.md       # App table with package folders and live previews
+apps/<name>/    # Recipe, Holm adapter, tests, and listing assets
 docs/           # Packaging instructions
 scripts/        # Shared build and test tooling
 work/<name>/     # Fetched upstream source; ignored by Git
 dist/<name>/     # Built Holm app; ignored by Git
 ```
 
-The [main README](../README.md) links to each app's branch. Check out that branch to build the app locally.
+The [main README](../README.md) links to each package folder. Check out `main` to build an app listed there.

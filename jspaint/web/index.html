@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<style>@view-transition { navigation: auto; }</style>
+<link rel="preload" as="script" href="lib/jquery-3.4.1.min.js">
+<link rel="preload" as="script" href="lib/gif.js/gif.js">
+<link rel="preload" as="script" href="lib/pako-2.0.3.min.js">
+<link rel="preload" as="script" href="lib/UPNG.js">
+<link rel="preload" as="script" href="lib/UTIF.js">
+<link rel="preload" as="script" href="lib/bmp.js">
+<link rel="preload" as="script" href="lib/pdf.js/build/pdf.js">
+<link rel="preload" as="script" href="lib/anypalette-0.6.0.js">
+<link rel="preload" as="script" href="lib/FileSaver.js">
+<link rel="preload" as="script" href="lib/font-detective.js">
+<link rel="preload" as="script" href="lib/libtess.min.js">
+<link rel="preload" as="script" href="lib/tracky-mouse/core/tracky-mouse.js">
+<link rel="preload" as="script" href="lib/os-gui/parse-theme.js">
+<link rel="preload" as="script" href="lib/os-gui/$Window.js">
+<link rel="preload" as="script" href="lib/os-gui/MenuBar.js">
+<link rel="preload" as="script" href="lib/imagetracer_v1.2.5.js">
+<link rel="preload" as="script" href="src/app-localization.js">
+<link rel="modulepreload" href="src/app.js">
+<script src="/holm-storage/navigation.js"></script>
+	<meta charset="utf-8">
+	<title>JS Paint</title>
+
+
+	<link href="styles/normalize.css" rel="stylesheet" type="text/css">
+	<link href="styles/layout.css" class="flippable-layout-stylesheet" rel="stylesheet" type="text/css">
+	<link href="styles/print.css" rel="stylesheet" type="text/css" media="print">
+	<link href="lib/os-gui/build/layout.css" class="flippable-layout-stylesheet" rel="stylesheet" type="text/css">
+	<!-- <link href="lib/os-gui/build/windows-98.css" rel="stylesheet" type="text/css"> -->
+	<!-- <link href="lib/os-gui/build/windows-default.css" rel="stylesheet" type="text/css" title="Windows Default"> -->
+	<!-- <link href="lib/os-gui/build/peggys-pastels.css" rel="alternate stylesheet" type="text/css" title="Peggy's Pastels"> -->
+	<link href="lib/tracky-mouse/core/tracky-mouse.css" rel="stylesheet" type="text/css">
+	<!--
+		@TODO: bring these styles into OS-GUI.
+		This is a custom build of 98.css https://github.com/jdan/98.css
+		for checkboxes, radio buttons, sliders, and fieldsets,
+		excluding e.g. scrollbars, buttons, and windows (already in OS-GUI),
+		and integrating with the theme CSS vars used by OS-GUI,
+		and with some RTLCSS tweaks.
+		Text inputs and dropdowns are styled in classic.css, but should also be included in OS-GUI at some point.
+		This is not an @import in classic.css because it needs RTLCSS and I'm not applying RTLCSS to themes yet.
+		So I added .not-for-modern logic to theme.js to exclude these styles depending on the theme.
+	-->
+	<link href="lib/98.css/98.custom-build.css" class="flippable-layout-stylesheet not-for-modern" rel="stylesheet"
+		type="text/css">
+
+	<link rel="apple-touch-icon" href="images/icons/apple-icon-180x180.png">
+	<!-- Chrome will pick the largest image for some reason, instead of the most appropriate one. -->
+	<!-- <link rel="icon" type="image/png" sizes="192x192" href="images/icons/192x192.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="images/icons/32x32.png">
+		<link rel="icon" type="image/png" sizes="96x96" href="images/icons/96x96.png"> -->
+	<!-- <link rel="icon" type="image/png" sizes="16x16" href="images/icons/16x16.png"> -->
+	<link rel="shortcut icon" href="favicon.ico">
+	<link rel="mask-icon" href="images/icons/safari-pinned-tab.svg" color="red">
+	<link rel="manifest" href="manifest.webmanifest">
+	<meta name="msapplication-TileColor" content="#008080">
+	<meta name="msapplication-TileImage" content="images/icons/ms-icon-144x144.png">
+	<meta name="theme-color" content="#000080">
+
+	<meta name="viewport" content="width=device-width, user-scalable=no">
+
+	<meta name="description" content="Classic MS Paint in the browser, with extra features" />
+	<meta property="og:image:width" content="279">
+	<meta property="og:image:height" content="279">
+	<meta property="og:description" content="Classic MS Paint in the browser, with extra features.">
+	<meta property="og:title" content="JS Paint">
+	<meta property="og:url" content="https://jspaint.app">
+	<meta property="og:image" content="/images/icons/og-image-279x279.jpg">
+	<meta name="twitter:title" content="JS Paint">
+	<meta name="twitter:description" content="Classic MS Paint in the browser, with extra features">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@isaiahodhner">
+	<meta name="twitter:creator" content="@isaiahodhner">
+
+	<script src="src/error-handling-basic.js"></script>
+	<script type="module" src="src/theme.js"></script>
+<link rel="stylesheet" href="/holm-storage/account.css">
+</head>
+
+<body>
+	<div id="about-paint" style="display: none">
+		<div id="about-paint-header">
+			<img src="images/icons/128x128.png" width="128" height="128" id="about-paint-icon" alt="" />
+			<div id="about-paint-beside-icon">
+				<h1 id="jspaint-project-name">JS Paint</h1>
+				<div id="jspaint-version">Version 1.1.0</div>
+				<div id="jspaint-update-status-area" hidden>
+					<!-- perhaps this can be merged with the container now that it's the only child -->
+					<div id="maybe-outdated-line">
+						<div id="outdated" hidden>
+							<div class="on-official-host">
+								There's a new version of JS&nbsp;Paint.
+								<a id="refresh-to-update" href=".">Refresh</a> to get it.
+							</div>
+							<div class="on-third-party-host">
+								This instance of JS&nbsp;Paint is outdated compared to
+								<a href="https://jspaint.app" target="_blank">jspaint.app</a>.
+							</div>
+							<div class="on-dev-host">
+								This version of JS&nbsp;Paint is outdated compared to
+								<a href="https://jspaint.app" target="_blank">jspaint.app</a>.
+							</div>
+						</div>
+						<div id="checking-for-updates" hidden>
+							Checking for updates...
+						</div>
+						<div id="failed-to-check-if-outdated" hidden>
+							Couldn't check for updates.
+							<span class="navigator-offline">You're offline.</span>
+							<span class="navigator-online">JS&nbsp;Paint may be outdated.</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- @#: What's New? -->
+			<button id="view-project-news">What's&nbsp;New?</button>
+		</div>
+
+		<!-- <p>JS Paint is a web-based MS Paint remake by <a href="https://isaiahodhner.io/">Isaiah Odhner</a>.</p> -->
+		<!-- @#: Isaiah Odhner -->
+		<p>MS Paint remake by <a href="https://isaiahodhner.io/" target="_blank">Isaiah&nbsp;Odhner</a></p>
+		<!-- <p>Read about the project and extra features on <a href="https://github.com/1j01/jspaint#readme">the readme</a>.</p> -->
+		<!-- <p>Request features and report bugs <a href="https://github.com/1j01/jspaint/issues">on GitHub</a>
+			or <a href="mailto:isaiahodhner@gmail.com?subject=JS%20Paint">by email</a>.</p> -->
+		<p>
+			Feedback:
+			<a href="https://github.com/1j01/jspaint/issues" target="_blank">GitHub</a>
+			or <a href="mailto:isaiahodhner@gmail.com?subject=JS%20Paint">E-mail</a>
+			or <a href="https://discord.gg/jxQBK3k8tx" target="_blank">Discord</a>
+		</p>
+		<!-- <p>Support the project at <a href="https://www.paypal.me/IsaiahOdhner"
+			target="_blank">paypal.me/IsaiahOdhner</a>.</p> -->
+		<p>Donate: <a href="https://www.paypal.me/IsaiahOdhner" target="_blank">paypal.me/IsaiahOdhner</a></p>
+		<p>
+			<a href="https://jspaint.app/about.html" target="_blank">Homepage</a>
+			&middot;
+			<a href="https://github.com/1j01/jspaint/blob/master/LICENSE.txt" target="_blank">MIT License</a>
+			&middot;
+			<a href="https://jspaint.app/privacy.html" target="_blank">Privacy Policy</a>
+		</p>
+	</div>
+	<div id="news" hidden><p>This copy is packaged for Holm. <a href="https://jspaint.app/about.html" target="_blank" rel="noopener">Visit the JS Paint project</a> for news.</p></div>
+
+	<!-- Note: no CDNs, even with fallback, as the fallback is too complicated to handle with CSP. -->
+	<script src="lib/jquery-3.4.1.min.js"></script>
+	<script src="lib/gif.js/gif.js"></script>
+	<!-- pako is used by UPNG.js and UTIF.js -->
+	<script src="lib/pako-2.0.3.min.js"></script>
+	<script src="lib/UPNG.js"></script>
+	<script src="lib/UTIF.js"></script>
+	<script src="lib/bmp.js"></script>
+	<script src="lib/pdf.js/build/pdf.js"></script>
+	<script src="lib/anypalette-0.6.0.js"></script>
+	<script src="lib/FileSaver.js"></script>
+	<script src="lib/font-detective.js"></script>
+	<script src="lib/libtess.min.js"></script>
+	<script src="lib/tracky-mouse/core/tracky-mouse.js"></script>
+	<script src="lib/os-gui/parse-theme.js"></script>
+	<script src="lib/os-gui/$Window.js"></script>
+	<script src="lib/os-gui/MenuBar.js"></script>
+	<script src="lib/imagetracer_v1.2.5.js"></script>
+
+	<!-- must not be async/deferred, as it uses document.write(); and must come before other app code which uses localization functions -->
+	<!-- (also depends on msgbox.js and thus os-gui.js, but not initially) -->
+	<script src="src/app-localization.js"></script>
+
+	<!-- Scripts that are not yet transitioned to ES Modules are marked as "defer"
+	so that the ES Modules (which are implicitly deferred) can still export globals to be consumed by the non-module scripts,
+	which helps with progressively converting the codebase to ES Modules. -->
+	<script type="module" src="src/msgbox.js"></script>
+	<script type="module" src="src/functions.js"></script>
+	<script type="module" src="src/helpers.js"></script>
+	<script type="module" src="src/storage.js"></script>
+	<script type="module" src="src/$Component.js"></script>
+	<script type="module" src="src/$ToolWindow.js"></script>
+
+	<!-- After show_error_message, showMessageBox, make_window_supporting_scale, and localize are defined,
+	set up better global error handling. -->
+	<script type="module" src="src/error-handling-enhanced.js"></script>
+
+	<script type="module" src="src/$ToolBox.js"></script>
+	<script type="module" src="src/$ColorBox.js"></script>
+	<script type="module" src="src/$FontBox.js"></script>
+	<script type="module" src="src/Handles.js"></script>
+	<script type="module" src="src/OnCanvasObject.js"></script>
+	<script type="module" src="src/OnCanvasSelection.js"></script>
+	<script type="module" src="src/OnCanvasTextBox.js"></script>
+	<script type="module" src="src/OnCanvasHelperLayer.js"></script>
+	<script type="module" src="src/image-manipulation.js"></script>
+	<script type="module" src="src/tool-options.js"></script>
+	<script type="module" src="src/tools.js"></script>
+	<!--<script type="module" src="src/extra-tools.js"></script>-->
+	<script type="module" src="src/color-data.js"></script>
+	<script type="module" src="src/edit-colors.js"></script>
+	<script type="module" src="src/file-format-data.js"></script>
+	<script type="module" src="src/manage-storage.js"></script>
+	<script type="module" src="src/help.js"></script>
+	<script type="module" src="src/simulate-random-gestures.js"></script>
+	<script type="module" src="src/menus.js"></script>
+	<script type="module" src="src/speech-recognition.js"></script>
+	<script type="module" src="src/eye-gaze-mode.js"></script>
+	<script defer src="src/app-state.js"></script>
+	<script type="module" src="src/app.js"></script>
+	<script type="module" src="src/sessions.js"></script>
+
+	<noscript>
+		<h1><img src="images/icons/32x32.png" width="32" height="32" alt="" /> JS Paint</h1>
+
+		<p>This application requires JavaScript to run.</p>
+
+		<p>
+			Assuming this is the official instance of jspaint,
+			at <a href="https://jspaint.app">https://jspaint.app</a>,
+			you can safely enable JavaScript.
+		</p>
+
+		<p>You can also check out <a href="https://github.com/1j01/jspaint">the source code and project info</a>.</p>
+	</noscript>
+
+	<svg style="position: absolute; pointer-events: none; bottom: 100%;">
+		<defs>
+			<filter id="disabled-inset-filter" x="0" y="0" width="1px" height="1px">
+				<feColorMatrix in="SourceGraphic" type="matrix" values="
+					1 0 0 0 0
+					0 1 0 0 0
+					0 0 1 0 0
+					-1000 -1000 -1000 1 0
+				" result="black-parts-isolated" />
+				<feFlood result="shadow-color" flood-color="var(--ButtonShadow)" />
+				<feFlood result="hilight-color" flood-color="var(--ButtonHilight)" />
+				<feOffset in="black-parts-isolated" dx="1" dy="1" result="offset" />
+				<feComposite in="hilight-color" in2="offset" operator="in" result="hilight-colored-offset" />
+				<feComposite in="shadow-color" in2="black-parts-isolated" operator="in" result="shadow-colored" />
+				<feMerge>
+					<feMergeNode in="hilight-colored-offset" />
+					<feMergeNode in="shadow-colored" />
+				</feMerge>
+			</filter>
+			<filter id="disabled-inset-filter-2" x="0" y="0" width="1px" height="1px">
+				<feColorMatrix in="SourceGraphic" type="matrix" values="
+					1 0 0 0 0
+					0 1 0 0 0
+					0 0 1 0 0
+					-1 -1 -0 1 0
+				" result="black-and-blue-parts-isolated" />
+				<feFlood result="shadow-color" flood-color="var(--ButtonShadow)" />
+				<feFlood result="hilight-color" flood-color="var(--ButtonHilight)" />
+				<feOffset in="black-and-blue-parts-isolated" dx="1" dy="1" result="offset" />
+				<feComposite in="hilight-color" in2="offset" operator="in" result="hilight-colored-offset" />
+				<feComposite in="shadow-color" in2="black-and-blue-parts-isolated" operator="in"
+					result="shadow-colored" />
+				<feMerge>
+					<feMergeNode in="hilight-colored-offset" />
+					<feMergeNode in="shadow-colored" />
+				</feMerge>
+			</filter>
+		</defs>
+	</svg>
+<script type="module" src="/holm-storage/editor.js"></script>
+</body>
+
+</html>

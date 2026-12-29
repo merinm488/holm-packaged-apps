@@ -1,0 +1,25 @@
+{
+  "name": "jspaint",
+  "title": "JS Paint",
+  "description": "Draw and edit pixel art in a classic Paint interface.",
+  "version": "1.1.0-holm.1",
+  "themeColor": "#000080",
+  "web": {
+    "spa": false,
+    "inject": {
+      "head": false,
+      "analytics": false
+    },
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+          "Referrer-Policy": "no-referrer",
+          "X-Content-Type-Options": "nosniff"
+        }
+      }
+    ]
+  },
+  "connectedAgents": false
+}

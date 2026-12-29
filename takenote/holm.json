@@ -1,0 +1,23 @@
+{
+  "name": "takenote",
+  "title": "TakeNote",
+  "description": "Write, organize, and preview plain-text and Markdown notes.",
+  "version": "0.7.2-holm.1",
+  "themeColor": "#5183f5",
+  "web": {
+    "spa": true,
+    "inject": {
+      "analytics": false
+    },
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+          "Referrer-Policy": "no-referrer",
+          "X-Content-Type-Options": "nosniff"
+        }
+      }
+    ]
+  }
+}

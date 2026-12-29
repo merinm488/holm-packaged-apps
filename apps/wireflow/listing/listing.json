@@ -1,0 +1,12 @@
+{
+  "subtitle": "Map user flows visually",
+  "category": "Design",
+  "description": "Connect wireframe cards into user flows. Edit in the browser or sign in to save named copies privately on your Holm node.",
+  "access": "Anyone with the address can edit and export locally. Sign-in is optional and needed only to save and reopen private copies.",
+  "screenshots": [
+    {
+      "file": "editor.png",
+      "alt": "A sample Wireflow diagram with the editor toolbar and Holm avatar visible"
+    }
+  ]
+}

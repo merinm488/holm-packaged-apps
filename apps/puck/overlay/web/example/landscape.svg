@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Illustrated mountains at sunrise">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#27235c"/><stop offset="1" stop-color="#c47a85"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#72638e"/><stop offset="1" stop-color="#252b54"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v600H0z"/>
+  <circle cx="690" cy="156" r="72" fill="#ffc38c"/>
+  <path fill="#65517f" d="m0 346 200-179 154 121 174-174 229 227 109-91 94 82v268H0z"/>
+  <path fill="#efd2ce" d="m151 211 49-44 62 49-49-12-18 16zm316-36 61-61 87 86-72-37-35 19z"/>
+  <path fill="url(#water)" d="M0 407h960v193H0z"/>
+  <path fill="none" stroke="#df9d9d" stroke-width="4" opacity=".55" d="M550 435h250m-209 18h163m-222 24h290m-211 24h185"/>
+  <path fill="#202747" d="M0 393q105 43 232 59t267 103q131-7 327-77l134-25v147H0z"/>
+</svg>

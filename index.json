@@ -131,6 +131,44 @@
           "size": 142835
         }
       ]
+    },
+    {
+      "name": "wireflow",
+      "path": "wireflow",
+      "version": "0.1.0-holm.1",
+      "tag": "wireflow/v0.1.0-holm.1",
+      "h1": "h1:rXxy8vjCg0ItlJCWvQ5bD1mkw9T5fljE14H04YC3frs=",
+      "recipe": "0df6b32b8fd7d16f",
+      "files": 140,
+      "size": 2486853,
+      "title": "Wireflow",
+      "themeColor": "#465BFF",
+      "symbol": "M2 4H10V10H2Z M14 14H22V20H14Z M9 6H19V15H17V8H9Z",
+      "maker": "Merin Mathew",
+      "packaged": true,
+      "original": {
+        "name": "Wireflow",
+        "maker": "The Vanila Team and Wireflow contributors",
+        "url": "https://github.com/vanila-io/wireflow",
+        "release": "8080d2ffed17b4119f505699fb53cd1375da3fec",
+        "license": "MIT"
+      },
+      "subtitle": "Map user flows visually",
+      "category": "Design",
+      "featured": false,
+      "description": "Connect wireframe cards into user flows. Edit in the browser or sign in to save named copies privately on your Holm node.",
+      "access": "Anyone with the address can edit and export locally. Sign-in is optional and needed only to save and reopen private copies.",
+      "whatsNew": "",
+      "screenshots": [
+        {
+          "path": "apps/wireflow/listing/editor.png",
+          "alt": "A sample Wireflow diagram with the editor toolbar and Holm avatar visible",
+          "width": 1280,
+          "height": 800,
+          "hash": "a25508098d13",
+          "size": 78387
+        }
+      ]
     }
   ]
 }

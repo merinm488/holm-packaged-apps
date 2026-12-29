@@ -17,6 +17,18 @@ The package opens directly in the editor, not the marketing site. That removes t
 
 The build follows the portfolio's wrapper/overlay layout. It bundles the original editor and adds small, checked build hooks for the avatar and the copy dialog without changing upstream tracked files. The package serves the upstream MIT license and dependency notices under `/licenses/`.
 
+## Install on Holm
+
+With a Holm node running and configured as the `local` peer, install the verified `0.1.0-holm.1` build:
+
+```sh
+holm @local app install \
+  github.com/merinm488/holm-packaged-apps/wireflow@wireflow/v0.1.0-holm.1 \
+  --host wireflow.holm.localhost
+```
+
+Holm downloads the finished app without rebuilding it. Open the URL reported by the installer. For a different node, replace `@local` and the hostname with that node's peer name and an available hostname. Omit `@wireflow/v0.1.0-holm.1` to use the version listed in the package index.
+
 ## Build and test a local copy
 
 The live editor is already deployed. These commands are for contributors who want to build the package and run the browser tests without touching the live app. Run them from the portfolio root with Node 22. Read the Holm usage license before opting in to the disposable, loopback-only test node:

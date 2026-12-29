@@ -1,44 +1,59 @@
 # Package an app for Holm
 
-This independent repository follows the [official `holmhq/packaged-apps` guide](https://github.com/holmhq/packaged-apps/blob/main/docs/packaging.md). Start there for app fit, compatible licenses, recipes, server design, browser tests, and listing assets. The workflow below applies that guide to this repository, using TakeNote as the example.
+This independent repository follows the [official `holmhq/packaged-apps` guide](https://github.com/holmhq/packaged-apps/blob/main/docs/packaging.md). Use the official guide to check whether an app is a good fit, which licenses are supported, and how to design the integration.
 
 ## 1. Start an app branch
 
-Use one branch per app. Start from the latest `main`, not from another app's branch. TakeNote already has a recipe on its own branch; check it out to follow the examples below:
+- Use Node 22 or newer, Git, and the Holm CLI.
+- Pick a permissively licensed app with a numbered upstream release.
+- Start one branch per app from the latest `main`. Replace the placeholders before running the commands:
 
 ```sh
-git fetch origin
-git switch --track origin/package/takenote
+NAME='<name>'
+UPSTREAM='<owner>/<repo>'
+git switch main
+git pull --ff-only origin main
+git switch -c "package/$NAME"
+node scripts/new.mjs "$NAME" "$UPSTREAM"
 ```
 
-To scaffold a new package, use `node scripts/new.mjs <app> <owner/repo>` on its own `package/<app>` branch. For reference, TakeNote's upstream is `taniarascia/takenote` and its release is `v0.7.2`.
+## 2. Build without editing upstream
 
-## 2. Build without modifying upstream
-
-Keep your files in `apps/<app>/`: `recipe.json` pins the upstream release and build, `build/` adds build tools or integration aliases, `overlay/` supplies Holm runtime files, `test/` holds browser tests, and `listing/` contains the store text and screenshots. The app's README should say what works, what differs, and who can see its data.
+- Keep all app-specific files under `apps/<name>/`:
+  - `recipe.json` — pinned upstream tag and commit, build steps, and files to copy.
+  - `build/` — build-time tools, aliases, and integration code, if needed.
+  - `overlay/` — Holm configuration and any runtime code or assets.
+  - `test/` — browser checks for the app's main workflows.
+  - `listing/` — description, store icon, and screenshots with sample data.
+  - `README.md` — what works, what differs, and who can see stored data.
+- Use `--fetch` to inspect upstream in `work/<name>/`. Use build settings, aliases, wrappers, or changes to the build output instead of editing upstream source.
+- Deploy the result in `dist/<name>/`, not the recipe folder. Don't commit `work/` or `dist/` to a source branch.
 
 ```sh
-node scripts/build.mjs takenote --fetch  # inspect the pinned upstream in work/takenote/
-node scripts/check.mjs takenote
-node scripts/build.mjs takenote          # fetch and build from scratch into dist/takenote/
-holm app validate dist/takenote --spec-v1
+node scripts/build.mjs "$NAME" --fetch
+node scripts/check.mjs "$NAME"
+node scripts/build.mjs "$NAME"
+holm app validate "dist/$NAME" --spec-v1
 ```
-
-Use Node 22 or newer, Git, and the Holm CLI. The app runs from the files built into `dist/takenote/`, not from GitHub at runtime. Neither `work/` nor `dist/` belongs on a source branch.
 
 ## 3. Verify in a browser
 
-Use Chrome or Chromium. If you don't have it, run `npm ci` and `npx playwright-core install chromium`. Review the Holm license before opting into initialization of a disposable node:
+- Use Chrome or Chromium. If needed, run `npm ci` and `npx playwright-core install chromium`.
+- Review Holm's usage license before opting in to start a disposable node.
+- Test the app's main workflows and relevant permissions. Tests should fail on page errors or automatic requests to another server.
+- Add `--stay` for manual review. Run `bash scripts/node.sh down` when finished.
 
 ```sh
 holm license show
-HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs takenote
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "$NAME"
 ```
 
-Pass `--stay` to preview manually, then run `bash scripts/node.sh down` when finished. The test browser should exercise the reason people use the app, test permissions where relevant, and fail on page errors or automatic calls to outside servers. Run these checks locally before pushing; automated repository checks are not enabled yet.
+## 4. Publish after review
 
-## 4. Prepare a release only after review
+1. Review the app branch, merge it into this repo's `main`, and build and test that exact revision.
+2. Run `node scripts/release.mjs "$NAME"`. It prepares a local `<name>/v<upstream-version>-holm.<revision>` tag and updates `index.json`. Nothing is pushed.
+3. Inspect the built files and metadata, publish the tag, and test an install from that exact tag on a disposable node.
+4. After installation succeeds, commit and push the updated `index.json`. It lists verified, published tags and checksums—not in-progress recipes.
+5. Never move a published tag. Raise the `-holm.N` suffix when changing a package without a new upstream release.
 
-App branches are for development and review; merge ready recipes into this repository's `main` before cutting public tags. Build and test the exact merged revision, then run `node scripts/release.mjs takenote`. It prepares the local `takenote/v0.7.2-holm.1` tag and updates `index.json` without pushing either. Only publish after checking the built files and release metadata. Publish the tag, test an explicit-tag install on a disposable node, then commit and publish the updated index. Never move a published version tag; raise the `-holm.N` suffix for package changes instead.
-
-The tag contains the complete built app so install doesn't run a build. `index.json` is the catalog of verified, published tags and their checksums, not a list of in-progress recipes.
+Release tags contain the finished app: Holm does not build it during installation or fetch the upstream source at runtime.

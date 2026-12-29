@@ -1,0 +1,65 @@
+{
+  "app": "puck",
+  "version": "0.24.2-holm.1",
+  "title": "Puck",
+  "description": "Build and publish web pages with a visual drag-and-drop editor.",
+  "themeColor": "#4338ca",
+  "upstream": {
+    "name": "Puck",
+    "maker": "Puck Contributors",
+    "repo": "https://github.com/puckeditor/puck",
+    "tag": "v0.24.2",
+    "commit": "6dc663014285b9b4995c068a6222c6299fd657f4",
+    "license": "MIT",
+    "sparse": [
+      "/LICENSE",
+      "/apps/demo/app/favicon.ico",
+      "/apps/demo/config/",
+      "/apps/demo/components/docs-bar-cta/",
+      "/packages/core/lib/get-class-name-factory.ts"
+    ]
+  },
+  "changes": "Wraps the upstream demo and pinned Puck editor in a static app with Holm sign-in, shared editor-only drafts, and public publishing. Example images and fonts are served locally. Does not include Puck AI, Puck Cloud services, or the Next.js server.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/wrapper/index.html": "holm-wrapper/index.html",
+      "build/wrapper/package-lock.json": "holm-wrapper/package-lock.json",
+      "build/wrapper/package.json": "holm-wrapper/package.json",
+      "build/wrapper/src/account-menu.tsx": "holm-wrapper/src/account-menu.tsx",
+      "build/wrapper/src/api.ts": "holm-wrapper/src/api.ts",
+      "build/wrapper/src/config.tsx": "holm-wrapper/src/config.tsx",
+      "build/wrapper/src/demo-components.d.ts": "holm-wrapper/src/demo-components.d.ts",
+      "build/wrapper/src/demo-components.js": "holm-wrapper/src/demo-components.js",
+      "build/wrapper/src/demo-core.ts": "holm-wrapper/src/demo-core.ts",
+      "build/wrapper/src/demo-dynamic.ts": "holm-wrapper/src/demo-dynamic.ts",
+      "build/wrapper/src/demo-icons.ts": "holm-wrapper/src/demo-icons.ts",
+      "build/wrapper/src/demo-id.ts": "holm-wrapper/src/demo-id.ts",
+      "build/wrapper/src/demo-theme.css": "holm-wrapper/src/demo-theme.css",
+      "build/wrapper/src/fonts/InterVariable-latin.woff2": "holm-wrapper/src/fonts/InterVariable-latin.woff2",
+      "build/wrapper/src/fonts/OFL.txt": "holm-wrapper/src/fonts/OFL.txt",
+      "build/wrapper/src/main.tsx": "holm-wrapper/src/main.tsx",
+      "build/wrapper/src/routes.ts": "holm-wrapper/src/routes.ts",
+      "build/wrapper/src/styles.css": "holm-wrapper/src/styles.css",
+      "build/wrapper/tsconfig.json": "holm-wrapper/tsconfig.json",
+      "build/wrapper/vite.config.ts": "holm-wrapper/vite.config.ts"
+    },
+    "run": [
+      "npm --prefix holm-wrapper ci --ignore-scripts --no-audit --no-fund",
+      "npm --prefix holm-wrapper run build"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-wrapper/web",
+      "to": "web"
+    }
+  ],
+  "forbid": [
+    "images.unsplash.com",
+    "placehold.co",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "vercel.live"
+  ]
+}

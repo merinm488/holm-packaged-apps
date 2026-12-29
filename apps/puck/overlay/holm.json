@@ -1,0 +1,27 @@
+{
+  "web": {
+    "spa": true,
+    "inject": { "head": false, "analytics": false },
+    "headers": [{
+      "path": "/*",
+      "set": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      }
+    }]
+  },
+  "connectedAgents": false,
+  "ds": {
+    "indexes": {
+      "pages": [
+        "path"
+      ]
+    },
+    "search": {
+      "exclude": [
+        "pages"
+      ]
+    }
+  }
+}

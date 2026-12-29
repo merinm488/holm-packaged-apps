@@ -5,7 +5,7 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 | App | Notes | Preview |
 | --- | --- | --- |
 | [TakeNote](apps/takenote/) | Holm sign-in and private, per-account autosave for notes and categories, replacing GitHub repository sync. | [Live demo](https://mer-takenote.fazt.sh) |
-| [JS Paint](https://github.com/merinm488/holm-packaged-apps/tree/package/jspaint/apps/jspaint) | Optional Holm sign-in with a private drawing library. Signed-out users can still open and save device files. | [Live demo](https://mer-jspaint.fazt.sh) |
+| [JS Paint](apps/jspaint/) | Optional Holm sign-in with a private drawing library. Signed-out users can still open and save device files. | [Live demo](https://mer-jspaint.fazt.sh) |
 
 Each package builds a pinned upstream release without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
 

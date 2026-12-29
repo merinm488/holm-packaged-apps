@@ -1,6 +1,6 @@
 # Package an app for Holm
 
-This independent repository follows the [official `holmhq/packaged-apps` guide](https://github.com/holmhq/packaged-apps/blob/main/docs/packaging.md). Use the official guide to check whether an app is a good fit, which licenses are supported, and how to design the integration.
+This independent repository follows the [official `holmhq/packaged-apps` guide](https://github.com/holmhq/packaged-apps/blob/main/docs/packaging.md).
 
 ## 1. Start an app branch
 
@@ -25,7 +25,7 @@ node scripts/new.mjs "<name>" "<owner>/<repo>"
   - `listing/` — description, store icon, and screenshots with sample data.
   - `README.md` — what works, what differs, and who can see stored data.
 - Use `--fetch` to inspect upstream in `work/<name>/`. Use build settings, aliases, wrappers, or changes to the build output instead of editing upstream source.
-- Deploy the result in `dist/<name>/`, not the recipe folder. Don't commit `work/` or `dist/` to a source branch.
+- Deploy the result in `dist/<name>/`.
 
 ```sh
 node scripts/build.mjs "<name>" --fetch
@@ -46,17 +46,15 @@ holm license show
 HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "<name>"
 ```
 
-## 4. Share an app branch
+## Repository shape
 
-- After the checks pass, push `package/<name>` to this repository. Keep the app's files on that branch; don't merge them into `main`.
-- Add a row to the [app table on `main`](../README.md) with a link to the branch's app folder, a note about what the Holm adapter adds, and a live demo link if available.
-- To try an app, open its live demo or check out its branch and follow the build steps above. The branch contains the recipe and adapter, not a ready-to-install build. No release tag or catalog update is required.
-
-From a clone of this repository, replace `<name>` with the app's name:
-
-```sh
-git fetch origin
-git switch --track "origin/package/<name>"
+```text
+README.md        # App table with branch links and live previews
+apps/<name>/     # Recipe, Holm adapter, tests, and listing assets on package/<name>
+docs/           # Packaging instructions
+scripts/        # Shared build and test tooling
+work/<name>/     # Fetched upstream source; ignored by Git
+dist/<name>/     # Built Holm app; ignored by Git
 ```
 
-If you already have the local branch, use `git switch "package/<name>"` instead.
+The [main README](../README.md) links to each app's branch. Check out that branch to build the app locally.

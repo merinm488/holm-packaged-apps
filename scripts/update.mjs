@@ -8,6 +8,8 @@ import { apps, at, recipe, releases, versionOf } from './recipes.mjs'
 const only = process.argv[2]
 for (const app of only ? [only] : apps()) {
   const { upstream } = recipe(app), newest = releases(upstream.repo)[0]
+  if (!newest) { console.log(`${app}: no numbered upstream releases; review and pin a new commit manually if needed`); continue }
+  if (!upstream.tag) { console.log(`${app}: upstream now has ${newest.tag}; review and switch from the commit pin manually`); continue }
   if (newest.tag === upstream.tag) { console.log(`${app}: ${upstream.tag} is the newest`); continue }
   if (!only) { console.log(`${app}: ${upstream.tag} -> ${newest.tag}`); continue }
   const file = at('apps', app, 'recipe.json')

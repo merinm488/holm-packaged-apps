@@ -19,7 +19,7 @@ const license = (await github('/license'))?.license?.spdx_id || 'unknown'
 if (!LICENSES.includes(license)) stop(`${slug} is licensed ${license}. This repository takes permissive licences only: ${LICENSES.join(', ')}.`)
 
 const repo = info.html_url, all = releases(repo), pick = wanted ? all.find((r) => r.tag === wanted) : all[0]
-if (!pick) stop(wanted ? `no release tag ${wanted}` : 'no numbered release tags found; packages need a fixed release')
+if (!pick) stop(wanted ? `no release tag ${wanted}` : 'no numbered release tags found; see docs/packaging.md for a manual commit-only recipe')
 const raw = async (file) => { const r = await fetch(`https://raw.githubusercontent.com/${slug}/${pick.commit}/${file}`); return r.ok ? r.text() : null }
 const [pkg, npmLock, pnpmLock, yarnLock] = await Promise.all(['package.json', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock'].map(raw)), manifest = pkg ? JSON.parse(pkg) : {}
 const manager = (manifest.packageManager || '').split('+')[0]

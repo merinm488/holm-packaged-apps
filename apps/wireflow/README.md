@@ -1,6 +1,6 @@
 # Wireflow for Holm
 
-An independent package of [Wireflow](https://github.com/vanila-io/wireflow) by the Vanila Team and contributors (MIT). The editor and templates come from the original upstream at `8080d2ffed17b4119f505699fb53cd1375da3fec`; upstream has not published a release tag. This is a **local prototype**, not a catalog-ready recipe. `scripts/check.mjs` requires a numbered upstream tag. The `untagged` marker is not a release.
+An independent package of [Wireflow](https://github.com/vanila-io/wireflow) by the Vanila Team and contributors (MIT). Upstream has no numbered release, so the recipe pins the editor and templates to commit `8080d2ffed17b4119f505699fb53cd1375da3fec` rather than following `main`.
 
 ## What works
 
@@ -20,6 +20,7 @@ The build follows the portfolio's wrapper/overlay layout. It bundles the origina
 From the portfolio root, use Node 22. Read the Holm usage license before opting in to the disposable, loopback-only test node:
 
 ```sh
+node scripts/check.mjs wireflow
 node scripts/build.mjs wireflow
 holm app validate dist/wireflow --spec-v1
 holm license show

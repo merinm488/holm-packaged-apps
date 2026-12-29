@@ -1,7 +1,8 @@
 // What every script needs to know about the recipes in apps/.
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 
 export const ROOT = new URL('..', import.meta.url).pathname
@@ -27,7 +28,9 @@ export const digest = (app) => sha256(['recipe.json', ...walk(at('apps', app, 'b
 // Release tags of a GitHub repository, newest first, each with the commit it points to.
 export function releases(repo) {
   const tags = new Map()
-  for (const line of execFileSync('git', ['ls-remote', '--tags', repo]).toString().trim().split('\n')) {
+  const output = execFileSync('git', ['ls-remote', '--tags', '--', repo], { encoding: 'utf8' }).trim()
+  if (!output) return []
+  for (const line of output.split('\n')) {
     const [commit, ref] = line.split('\t'), name = ref.replace('refs/tags/', '').replace('^{}', '')
     tags.set(name, commit) // an annotated tag is listed twice; the second line is the real commit
   }
@@ -36,6 +39,32 @@ export function releases(repo) {
     .sort((a, b) => b.parts[0] - a.parts[0] || b.parts[1] - a.parts[1] || b.parts[2] - a.parts[2])
 }
 export const versionOf = (tag) => `${tag.match(/(\d+)\.(\d+)(?:\.(\d+))?$/).slice(1).map((n) => +(n || 0)).join('.')}`
+
+export function checkUpstreamPin({ repo, tag, commit }) {
+  if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) throw new Error('"upstream.commit" must be a full 40-character Git commit SHA')
+  const numbered = releases(repo)
+  if (tag !== undefined) {
+    const release = numbered.find((r) => r.tag === tag)
+    if (!release) throw new Error(`upstream tag ${JSON.stringify(tag)} is not a numbered release tag in ${repo}`)
+    if (release.commit !== commit) throw new Error(`"upstream.commit" must be the commit ${tag} points to: ${release.commit}`)
+    return
+  }
+  if (numbered.length) throw new Error('"upstream.tag" is required when upstream has numbered release tags')
+
+  // Check that the exact commit is fetchable from the declared upstream, without
+  // touching work/ or following a moving branch. Avoid downloading file contents.
+  const cwd = mkdtempSync(join(tmpdir(), 'holm-pin-'))
+  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  try {
+    git('init', '--quiet')
+    git('fetch', '--quiet', '--depth=1', '--filter=tree:0', '--no-tags', '--', repo, commit)
+    if (git('rev-parse', '--verify', 'FETCH_HEAD^{commit}') !== commit) throw new Error('fetched a different commit')
+  } catch (error) {
+    throw new Error(`cannot verify pinned commit ${commit} from ${repo}: ${error.stderr?.trim() || error.message}`)
+  } finally {
+    rmSync(cwd, { recursive: true, force: true })
+  }
+}
 
 const shortHash = (file) => sha256(readFileSync(file)).toString('hex').slice(0, 12)
 const pngSize = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
@@ -53,7 +82,7 @@ export function listing(app) {
   const { title, description, themeColor, upstream } = recipe(app), dir = at('apps', app, 'listing'), data = json(join(dir, 'listing.json'))
   return {
     title, themeColor, symbol: symbol(app), maker: 'Merin Mathew', packaged: true,
-    original: { name: upstream.name, maker: upstream.maker, url: upstream.repo, release: upstream.tag, license: upstream.license },
+    original: { name: upstream.name, maker: upstream.maker, url: upstream.repo, release: upstream.tag ?? upstream.commit, license: upstream.license },
     subtitle: data.subtitle, category: data.category, featured: data.featured === true, description: data.description || description, access: data.access || '', whatsNew: data.whatsNew || '',
     screenshots: (data.screenshots || []).map(({ file, alt }) => {
       const [width, height] = pngSize(join(dir, file))

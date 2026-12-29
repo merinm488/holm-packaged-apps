@@ -12,3 +12,15 @@
 - Firebase collaboration, Imgur uploads, remote image URLs, speech recognition, Discord, YouTube effects, and live project news are left out. The package replaces the bundled Windows help with a short tip and leaves out the Classic Dark, Winter, and Occult themes. The Electron desktop app is not included.
 
 **How it's done:** `build/holm.mjs` stages browser files from the pinned release and makes changes only in that copy. The overlay adds the account control and storage hooks; `overlay/api/main.js` uses Holm's per-member storage for PNGs and their names.
+
+## Install on Holm
+
+With a Holm node running and configured as the `local` peer, install the verified `1.1.0-holm.1` build:
+
+```sh
+holm @local app install \
+  github.com/merinm488/holm-packaged-apps/jspaint@jspaint/v1.1.0-holm.1 \
+  --host jspaint.holm.localhost
+```
+
+Holm downloads the finished app without rebuilding it. Open the URL reported by the installer. For a different node, replace `@local` and the hostname with that node's peer name and an available hostname. Omit `@jspaint/v1.1.0-holm.1` to use the version listed in the package index.

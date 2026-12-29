@@ -9,12 +9,10 @@ This independent repository follows the [official `holmhq/packaged-apps` guide](
 - Start one branch per app from the latest `main`. Replace the placeholders before running the commands:
 
 ```sh
-NAME='<name>'
-UPSTREAM='<owner>/<repo>'
 git switch main
 git pull --ff-only origin main
-git switch -c "package/$NAME"
-node scripts/new.mjs "$NAME" "$UPSTREAM"
+git switch -c "package/<name>"
+node scripts/new.mjs "<name>" "<owner>/<repo>"
 ```
 
 ## 2. Build without editing upstream
@@ -30,10 +28,10 @@ node scripts/new.mjs "$NAME" "$UPSTREAM"
 - Deploy the result in `dist/<name>/`, not the recipe folder. Don't commit `work/` or `dist/` to a source branch.
 
 ```sh
-node scripts/build.mjs "$NAME" --fetch
-node scripts/check.mjs "$NAME"
-node scripts/build.mjs "$NAME"
-holm app validate "dist/$NAME" --spec-v1
+node scripts/build.mjs "<name>" --fetch
+node scripts/check.mjs "<name>"
+node scripts/build.mjs "<name>"
+holm app validate "dist/<name>" --spec-v1
 ```
 
 ## 3. Verify in a browser
@@ -45,15 +43,20 @@ holm app validate "dist/$NAME" --spec-v1
 
 ```sh
 holm license show
-HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "$NAME"
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "<name>"
 ```
 
-## 4. Publish after review
+## 4. Share an app branch
 
-1. Review the app branch, merge it into this repo's `main`, and build and test that exact revision.
-2. Run `node scripts/release.mjs "$NAME"`. It prepares a local `<name>/v<upstream-version>-holm.<revision>` tag and updates `index.json`. Nothing is pushed.
-3. Inspect the built files and metadata, publish the tag, and test an install from that exact tag on a disposable node.
-4. After installation succeeds, commit and push the updated `index.json`. It lists verified, published tags and checksums—not in-progress recipes.
-5. Never move a published tag. Raise the `-holm.N` suffix when changing a package without a new upstream release.
+- After the checks pass, push `package/<name>` to this repository. Keep the app's files on that branch; don't merge them into `main`.
+- Add a row to the [app table on `main`](../README.md) with a link to the branch's app folder, a note about what the Holm adapter adds, and a live demo link if available.
+- To try an app, open its live demo or check out its branch and follow the build steps above. The branch contains the recipe and adapter, not a ready-to-install build. No release tag or catalog update is required.
 
-Release tags contain the finished app: Holm does not build it during installation or fetch the upstream source at runtime.
+From a clone of this repository, replace `<name>` with the app's name:
+
+```sh
+git fetch origin
+git switch --track "origin/package/<name>"
+```
+
+If you already have the local branch, use `git switch "package/<name>"` instead.

@@ -8,4 +8,4 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 
 Each package builds a pinned upstream release without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
 
-Start with [the packaging guide](docs/packaging.md). Shared tooling and upstream attribution are documented in [NOTICE.md](NOTICE.md). The [release index](index.json) lists published packages only; the live preview is not an installable release tag.
+Start with [the packaging guide](docs/packaging.md). Shared tooling and upstream attribution are documented in [NOTICE.md](NOTICE.md). Use the table above to open an app’s branch and build it locally, or try its live preview. App code stays on its own branch; this repository does not publish installable releases.

@@ -41,6 +41,52 @@
       ]
     },
     {
+      "name": "puck",
+      "path": "puck",
+      "version": "0.24.2-holm.1",
+      "tag": "puck/v0.24.2-holm.1",
+      "h1": "h1:b9PoVnTrallrFz5sv7IePKkY/ZAgnQb8JYCZTxhC85c=",
+      "recipe": "9d60a52d0572ff03",
+      "files": 28,
+      "size": 1642684,
+      "title": "Puck",
+      "themeColor": "#4338ca",
+      "symbol": "M 0 2.4 L 24 2.4 L 24 21.6 L 0 21.6 Z M 2.4 8.4 L 2.4 19.2 L 21.6 19.2 L 21.6 8.4 Z M 3.6 4.8 L 3.6 6 L 20.4 6 L 20.4 4.8 Z M 4.8 10.8 L 10.8 10.8 L 10.8 16.8 L 4.8 16.8 Z M 13.2 10.8 L 19.2 10.8 L 19.2 13.2 L 13.2 13.2 Z M 13.2 15.6 L 19.2 15.6 L 19.2 16.8 L 13.2 16.8 Z",
+      "maker": "Merin Mathew",
+      "packaged": true,
+      "original": {
+        "name": "Puck",
+        "maker": "Puck Contributors",
+        "url": "https://github.com/puckeditor/puck",
+        "release": "v0.24.2",
+        "license": "MIT"
+      },
+      "subtitle": "Visual page builder",
+      "category": "Design",
+      "featured": false,
+      "description": "Build and publish web pages with a drag-and-drop editor. Start with example pages or compose your own from headings, layouts, and other blocks. Save a draft on your Holm node before making it public.",
+      "access": "Anyone with the address can view published pages and try the editor. Only signed-in Holm app administrators can open saved drafts or publish changes.",
+      "whatsNew": "First Holm package: sign in, save private drafts, and publish pages without a hosted backend.",
+      "screenshots": [
+        {
+          "path": "apps/puck/listing/editor.png",
+          "alt": "Puck editor with a sample page and the Holm account menu open.",
+          "width": 1280,
+          "height": 800,
+          "hash": "4105b7231a9a",
+          "size": 125952
+        },
+        {
+          "path": "apps/puck/listing/published.png",
+          "alt": "A published example page with a headline and a locally served mountain illustration.",
+          "width": 1280,
+          "height": 800,
+          "hash": "19688e0f7278",
+          "size": 77960
+        }
+      ]
+    },
+    {
       "name": "takenote",
       "path": "takenote",
       "version": "0.7.2-holm.1",

@@ -1,0 +1,39 @@
+{
+  "app": "jspaint",
+  "version": "1.1.0-holm.1",
+  "title": "JS Paint",
+  "description": "Draw and edit pixel art in a classic Paint interface.",
+  "themeColor": "#000080",
+  "upstream": {
+    "name": "JS Paint",
+    "maker": "Isaiah Odhner",
+    "repo": "https://github.com/1j01/jspaint",
+    "tag": "v1.1.0",
+    "commit": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
+    "license": "MIT"
+  },
+  "changes": "Adds optional Holm sign-in and a private PNG library. Omits hosted features, original Windows help assets, and themes that depend on external fonts or share-alike color schemes.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/holm.mjs": "holm.mjs"
+    },
+    "run": [
+      "node holm.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-web",
+      "to": "web"
+    }
+  ],
+  "forbid": [
+    "jspaint.firebaseio.com",
+    "api.imgur.com",
+    "jspaint-cors-proxy.herokuapp.com",
+    "fonts.googleapis.com",
+    "www.youtube.com/player_api",
+    "jspaint.app/?news"
+  ]
+}

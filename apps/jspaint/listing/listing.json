@@ -1,0 +1,8 @@
+{
+  "subtitle": "Classic Paint in your browser",
+  "category": "Design",
+  "description": "Draw pixel art and edit images with a classic Paint toolbox. Open and save files on your device, or sign in to keep private PNG snapshots on your Holm node.",
+  "access": "Anyone with the address can draw. Holm sign-in is optional and gives each member a private drawing library.",
+  "whatsNew": "First package of JS Paint 1.1.0, with optional Holm sign-in and private PNG snapshots.",
+  "screenshots": [{ "file": "editor.png", "alt": "A pixel-art lighthouse at sunset in JS Paint, with the drawing tools, colors and Holm account avatar visible" }]
+}

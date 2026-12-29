@@ -7,7 +7,8 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 | [TakeNote](apps/takenote/) | Holm sign-in and private, per-account autosave for notes and categories, replacing GitHub repository sync. | [Live demo](https://mer-takenote.fazt.sh) |
 | [JS Paint](apps/jspaint/) | Optional Holm sign-in with a private drawing library. Signed-out users can still open and save device files. | [Live demo](https://mer-jspaint.fazt.sh) |
 | [Puck](apps/puck/) | Holm sign-in, private drafts for app admins, and explicit publishing to public pages. | [Live demo](https://mer-puck.fazt.sh/) |
+| [Wireflow](apps/wireflow/) | Browser-based flow editing with optional Holm sign-in and private diagram copies. | [Live demo](https://mer-wireflow.fazt.sh/) |
 
-Each package builds a pinned upstream release without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
+Each package builds from a pinned upstream release or commit without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
 
-Start with [the packaging guide](docs/packaging.md). Shared tooling and upstream attribution are documented in [NOTICE.md](NOTICE.md). Use the table above to open a package’s folder on `main` and build it locally, or try its live preview. This repository does not publish installable releases.
+Start with [the packaging guide](docs/packaging.md). Shared tooling and upstream attribution are documented in [NOTICE.md](NOTICE.md). Use the table above to open each package's folder for local build instructions, or try a live preview where available. This repository does not publish installable releases.

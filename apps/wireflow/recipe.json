@@ -1,0 +1,48 @@
+{
+  "app": "wireflow",
+  "version": "0.1.0-holm.1",
+  "title": "Wireflow",
+  "description": "Create and connect wireframes in a browser-based flow editor.",
+  "themeColor": "#465BFF",
+  "upstream": {
+    "name": "Wireflow",
+    "maker": "The Vanila Team and Wireflow contributors",
+    "repo": "https://github.com/vanila-io/wireflow",
+    "commit": "8080d2ffed17b4119f505699fb53cd1375da3fec",
+    "license": "MIT"
+  },
+  "changes": "Packages the upstream editor without Next.js, hosted AI, analytics, or cloud routes. Adds optional Holm sign-in and explicitly saved private diagram copies.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/bundle.mjs": "holm-build/bundle.mjs",
+      "build/editor.tsx": "holm-build/editor.tsx",
+      "build/index.html": "holm-build/index.html",
+      "build/holm-account-menu.tsx": "holm-build/holm-account-menu.tsx",
+      "build/holm-copies.tsx": "holm-build/holm-copies.tsx",
+      "build/api.ts": "holm-build/api.ts"
+    },
+    "run": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "node holm-build/bundle.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-out/web",
+      "to": "web"
+    },
+    {
+      "from": "holm-out/api",
+      "to": "api"
+    }
+  ],
+  "forbid": [
+    "googletagmanager.com",
+    "rybbit-d367d4.automatio.run",
+    "api.anthropic.com",
+    "api.github.com",
+    "fonts.googleapis.com",
+    "opencollective.com/wireflow/members"
+  ]
+}

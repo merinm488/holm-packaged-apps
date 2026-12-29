@@ -5,7 +5,7 @@ This independent repository follows the [official `holmhq/packaged-apps` guide](
 ## 1. Start an app branch
 
 - Use Node 22 or newer, Git, and the Holm CLI.
-- Pick a permissively licensed app with a numbered upstream release.
+- Pick a permissively licensed app. Use a numbered upstream release when one is available. If upstream has none, omit `upstream.tag` and pin a full commit SHA from the original repository. Do not use a branch name in place of a commit.
 - Develop each app on a `package/<name>` branch from the latest `main`. Replace the placeholders before running the commands:
 
 ```sh
@@ -15,10 +15,12 @@ git switch -c "package/<name>"
 node scripts/new.mjs "<name>" "<owner>/<repo>"
 ```
 
+`new.mjs` scaffolds tagged releases. For a commit-only pin, create the recipe manually and use a package version in the same `1.2.3-holm.1` format. The checker verifies the commit is fetchable from the declared upstream; the build does not follow a branch.
+
 ## 2. Build without editing upstream
 
 - Keep all app-specific files under `apps/<name>/`:
-  - `recipe.json` — pinned upstream tag and commit, build steps, and files to copy.
+  - `recipe.json` — pinned upstream commit (and release tag when available), build steps, and files to copy.
   - `build/` — build-time tools, aliases, and integration code, if needed.
   - `overlay/` — Holm configuration and any runtime code or assets.
   - `test/` — browser checks for the app's main workflows.

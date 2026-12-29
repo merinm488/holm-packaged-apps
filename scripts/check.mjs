@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Is every recipe complete and safe to build? node scripts/check.mjs [app]
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { LICENSES, apps, at, digest, index, json, listing, recipe, releases, symbol, tests, walk } from './recipes.mjs'
+import { LICENSES, apps, at, checkUpstreamPin, digest, index, json, listing, recipe, symbol, tests, walk } from './recipes.mjs'
 
 const only = process.argv[2], problems = []
 for (const app of only ? [only] : apps()) {
@@ -11,14 +11,15 @@ for (const app of only ? [only] : apps()) {
     for (const file of walk(here()).filter((f) => /\.(json|md|mjs|m?[jt]s|html)$/.test(f))) if (readFileSync(here(file), 'utf8').includes('TODO')) say(`${file} still has a TODO`)
     if (r.app !== app) say('"app" must be the folder name')
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(app) || app.length > 48) say('names use lowercase letters, digits and single hyphens')
-    if (!/^\d+\.\d+\.\d+-holm\.\d+$/.test(r.version)) say('"version" is the upstream release plus our revision, like 1.2.3-holm.1')
+    if (!/^\d+\.\d+\.\d+-holm\.\d+$/.test(r.version)) say('"version" must include a Holm revision, like 1.2.3-holm.1')
     for (const key of ['title', 'description', 'changes', 'themeColor']) if (!r[key]) say(`"${key}" is missing`)
     if (r.title?.length > 32 || / — | – | \| |: /.test(r.title || '')) say('"title" is a short name of at most 32 characters, without a tagline')
-    for (const key of ['name', 'maker', 'repo', 'tag', 'commit', 'license']) if (!u[key]) say(`"upstream.${key}" is missing`)
+    for (const key of ['name', 'maker', 'repo', 'commit', 'license']) if (!u[key]) say(`"upstream.${key}" is missing`)
     if (!LICENSES.includes(u.license)) say(`licence ${u.license} is not one we take`)
     if (u.file && !/^[0-9a-f]{64}$/.test(u.file.sha256 || '')) say('"upstream.file" needs a sha256')
-    const release = releases(u.repo).find((t) => t.tag === u.tag)
-    if (release?.commit !== u.commit) say(`"upstream.commit" must be the commit ${u.tag} points to${release ? `: ${release.commit}` : ', and that tag was not found'}`)
+    if (u.repo && u.commit) {
+      try { checkUpstreamPin(u) } catch (error) { say(error.message) }
+    }
     if (existsSync(here('build')) && !walk(here('build')).every((f) => r.build?.add?.[`build/${f}`])) say('every file in build/ needs a place in "build.add"')
     if (!existsSync(here('README.md'))) say('README.md is missing')
 

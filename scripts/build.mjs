@@ -36,7 +36,7 @@ if (!existsSync(src)) {
 }
 if (existsSync(join(src, '.git')) && git('rev-parse', 'HEAD') !== up.commit) throw new Error('upstream is not at the pinned commit')
 
-if (process.argv.includes('--fetch')) { console.log(`${up.name} ${up.tag} is in work/${app}`); process.exit(0) }
+if (process.argv.includes('--fetch')) { console.log(`${up.name} ${up.tag ?? up.commit} is in work/${app}`); process.exit(0) }
 for (const [from, to] of Object.entries(recipe.build?.add || {})) cpSync(join(recipeDir, from), join(src, to))
 for (const run of assemble ? [] : recipe.build?.run || []) {
   console.log(`$ ${run}`)
@@ -60,7 +60,7 @@ writeFileSync(join(out, 'holm.json'), JSON.stringify({ name: app, title, descrip
 const license = ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'LICENCE', 'COPYING', 'release/LICENSE.txt'].map((f) => join(src, f)).find(existsSync)
 if (!license) throw new Error('no upstream LICENSE found')
 cpSync(license, join(out, 'LICENSE'))
-writeFileSync(join(out, 'README.md'), `# ${title} for Holm\n\n${description}\n\n- Upstream: ${up.name} ${up.tag}, ${up.repo} at \`${up.commit}\`\n- Licence: ${up.license} (see LICENSE)\n- What this package changes: ${recipe.changes}\n\nAn independent package, not made or endorsed by the ${up.name} project.\n`)
+writeFileSync(join(out, 'README.md'), `# ${title} for Holm\n\n${description}\n\n- Upstream: ${up.name}${up.tag ? ` ${up.tag}` : ''}, ${up.repo} at \`${up.commit}\`\n- Licence: ${up.license} (see LICENSE)\n- What this package changes: ${recipe.changes}\n\nAn independent package, not made or endorsed by the ${up.name} project.\n`)
 
 const files = walk(out), size = files.reduce((sum, f) => sum + statSync(join(out, f)).size, 0)
 for (const file of files.filter((f) => /\.(js|mjs|html|css|webmanifest)$/.test(f))) {

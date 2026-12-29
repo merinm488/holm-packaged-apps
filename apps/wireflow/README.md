@@ -13,7 +13,7 @@ An independent package of [Wireflow](https://github.com/vanila-io/wireflow) by t
 
 The package opens directly in the editor, not the marketing site. That removes the hosted sponsor and stars feeds, analytics, Ghost proxy, and cloud upload endpoint. The Anthropic assistant is not bundled. Template images are served locally and the editor uses system fonts. The app does not need to fetch code from GitHub at runtime.
 
-The build follows the portfolio's wrapper/overlay layout. It bundles the original editor and adds small, checked build hooks for the avatar and the copy dialog. The existing `merinm488/wireflow` Holm adapter is the reference for placement, menu behavior, and the private-copy handler; it is not a build dependency. The build does not edit upstream tracked files. The package serves the upstream MIT license and dependency notices under `/licenses/`.
+The build follows the portfolio's wrapper/overlay layout. It bundles the original editor and adds small, checked build hooks for the avatar and the copy dialog without changing upstream tracked files. The package serves the upstream MIT license and dependency notices under `/licenses/`.
 
 ## Verify locally
 

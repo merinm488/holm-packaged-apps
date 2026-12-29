@@ -7,7 +7,7 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 | [TakeNote](apps/takenote/) | Holm sign-in and private, per-account autosave for notes and categories, replacing GitHub repository sync. | [Live demo](https://mer-takenote.fazt.sh) |
 | [JS Paint](apps/jspaint/) | Optional Holm sign-in with a private drawing library. Signed-out users can still open and save device files. | [Live demo](https://mer-jspaint.fazt.sh) |
 | [Puck](apps/puck/) | Holm sign-in, private drafts for app admins, and explicit publishing to public pages. | [Live demo](https://mer-puck.fazt.sh/) |
-| [Wireflow](apps/wireflow/) | Browser-based flow editing with optional Holm sign-in and private diagram copies. | — |
+| [Wireflow](apps/wireflow/) | Browser-based flow editing with optional Holm sign-in and private diagram copies. | [Live demo](https://mer-wireflow.fazt.sh/) |
 
 Each package builds from a pinned upstream release or commit without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
 

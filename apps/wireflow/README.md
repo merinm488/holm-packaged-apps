@@ -1,5 +1,7 @@
 # Wireflow for Holm
 
+**[Open Wireflow](https://mer-wireflow.fazt.sh/)** to start editing. You don’t need an account. To keep a private copy on Holm, open the avatar menu next to **Export JSON**, sign in, then choose **Save**.
+
 An independent package of [Wireflow](https://github.com/vanila-io/wireflow) by the Vanila Team and contributors (MIT). Upstream has no numbered release, so the recipe pins the editor and templates to commit `8080d2ffed17b4119f505699fb53cd1375da3fec` rather than following `main`.
 
 ## What works
@@ -15,9 +17,9 @@ The package opens directly in the editor, not the marketing site. That removes t
 
 The build follows the portfolio's wrapper/overlay layout. It bundles the original editor and adds small, checked build hooks for the avatar and the copy dialog without changing upstream tracked files. The package serves the upstream MIT license and dependency notices under `/licenses/`.
 
-## Verify locally
+## Build and test a local copy
 
-From the portfolio root, use Node 22. Read the Holm usage license before opting in to the disposable, loopback-only test node:
+The live editor is already deployed. These commands are for contributors who want to build the package and run the browser tests without touching the live app. Run them from the portfolio root with Node 22. Read the Holm usage license before opting in to the disposable, loopback-only test node:
 
 ```sh
 node scripts/check.mjs wireflow

@@ -1,6 +1,6 @@
 # SVG-Edit for Holm
 
-An independent package of [SVG-Edit v7.5.0](https://github.com/SVG-Edit/svgedit/releases/tag/v7.5.0) (MIT). It builds the original release without modifying its source. The wrapper carries forward the [original Holm adapter](https://github.com/merinm488/svgedit/tree/holm-adapter/holm).
+An independent package of [SVG-Edit v7.5.0](https://github.com/SVG-Edit/svgedit/releases/tag/v7.5.0) (MIT). It builds the original release without modifying its source.
 
 ## Use it
 

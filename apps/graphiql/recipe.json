@@ -1,0 +1,51 @@
+{
+  "app": "graphiql",
+  "version": "6.1.2-holm.1",
+  "title": "GraphiQL",
+  "description": "Write and run GraphQL operations with schema-aware editing and optional private Collections.",
+  "themeColor": "#e535ab",
+  "upstream": {
+    "name": "GraphiQL",
+    "maker": "GraphQL contributors",
+    "repo": "https://github.com/graphql/graphiql",
+    "tag": "graphiql@6.1.2",
+    "commit": "357cd83718373330df860c35ea5dce14f3927a53",
+    "license": "MIT",
+    "sparse": [
+      "/LICENSE"
+    ]
+  },
+  "changes": "Wraps the released GraphiQL editor with Holm account controls and private Collections, a browser-local demo schema, and optional explicit connection to an operator-configured endpoint.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/account-menu.jsx": "holm-wrapper/account-menu.jsx",
+      "build/index.html": "holm-wrapper/index.html",
+      "build/main.jsx": "holm-wrapper/main.jsx",
+      "build/notices.mjs": "holm-wrapper/notices.mjs",
+      "build/package.json": "holm-wrapper/package.json",
+      "build/package-lock.json": "holm-wrapper/package-lock.json",
+      "build/shell.css": "holm-wrapper/shell.css",
+      "build/storage.mjs": "holm-wrapper/storage.mjs",
+      "build/transport.mjs": "holm-wrapper/transport.mjs",
+      "build/vite.config.mjs": "holm-wrapper/vite.config.mjs"
+    },
+    "run": [
+      "cd holm-wrapper && npm ci --include=dev --ignore-scripts --no-audit --no-fund",
+      "cd holm-wrapper && npm run build && node notices.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-wrapper/dist",
+      "to": "web"
+    }
+  ],
+  "forbid": [
+    "countries.trevorblades.com",
+    "https://esm.sh",
+    "https://cdn.jsdelivr.net",
+    "https://unpkg.com",
+    "data:font/woff"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "subtitle": "GraphQL editor and explorer",
+  "category": "Developer tools",
+  "description": "Explore a GraphQL schema, run operations, and organize them in Collections. Try the bundled demo with no external server, or connect to an endpoint your installer configured.",
+  "access": "Anyone with the app address can use the editor. Guest Collections stay in the browser. Sign in to sync Collections privately with your Holm account; other members cannot see them.",
+  "whatsNew": "First package: local demo, Holm account controls, and private Collections with conflicting saves rejected.",
+  "screenshots": [
+    {
+      "file": "editor.png",
+      "alt": "GraphiQL showing a query and its results from a fictional reading room, beside a saved operations collection."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "subtitle": "Vector drawing in your browser",
+  "category": "Design",
+  "description": "Draw with shapes, paths, text, and layers. Open and save SVG files on your device, or sign in to keep private snapshots on your Holm node. The library checks for conflicting saves from another tab.",
+  "access": "Anyone with the app address can edit and use device files. Sign in to access your own private library. Other app members cannot see your drawings.",
+  "screenshots": [
+    {
+      "file": "editor.png",
+      "alt": "An illustrated mountain landscape in SVG-Edit with the private drawings menu open."
+    }
+  ]
+}

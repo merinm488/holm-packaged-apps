@@ -1,0 +1,46 @@
+{
+  "app": "svgedit",
+  "version": "7.5.0-holm.1",
+  "title": "SVG-Edit",
+  "description": "Draw and edit SVGs in your browser and optionally save them to a private drawing library.",
+  "themeColor": "#22587a",
+  "upstream": {
+    "name": "SVG-Edit",
+    "maker": "SVG-Edit contributors",
+    "repo": "https://github.com/SVG-Edit/svgedit",
+    "tag": "v7.5.0",
+    "commit": "e6088422840858c1d6d2c4f2e894a38facd2f570",
+    "license": "MIT"
+  },
+  "changes": "Adds a Holm account menu and private SVG library with conflict protection. Keeps device file actions, disables browser drawing recovery and URL-driven loading, and blocks remote resources.",
+  "build": {
+    "node": "22",
+    "env": {
+      "COVERAGE": "false",
+      "NODE_ENV": "production"
+    },
+    "add": {
+      "build/stage.mjs": "holm-stage.mjs",
+      "build/index.html": "holm-index.html",
+      "build/drawing-library.js": "holm-drawing-library.js",
+      "build/drawing-library.css": "holm-drawing-library.css",
+      "build/editor-layout.js": "holm-editor-layout.js",
+      "build/library-events.js": "holm-library-events.js"
+    },
+    "run": [
+      "npm ci --include=dev --ignore-scripts --no-audit --no-fund",
+      "npm run build",
+      "node holm-stage.mjs",
+      "test -L LICENSE || ln -s LICENSE-MIT.txt LICENSE"
+    ]
+  },
+  "copy": [
+    {
+      "from": "holm-web",
+      "to": "web"
+    }
+  ],
+  "forbid": [
+    "<iframe src=\"https://caniuse.com"
+  ]
+}

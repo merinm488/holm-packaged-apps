@@ -19,6 +19,15 @@ for (const path of paths) {
     filter: file => !file.endsWith('.map') && !unused.test(file.slice(dist.length + 1))
   })
 }
+// Holm's release format omits node_modules directories. Keep the bundled file
+// under a public vendor path and change only the emitted extension import.
+const openSave = join(staging, 'extensions/ext-opensave/ext-opensave.js')
+const extension = await readFile(openSave, 'utf8')
+const bundledImport = '../node_modules/browser-fs-access/dist/index.modern.js'
+if (extension.split(bundledImport).length !== 2) throw new Error('Open/Save dependency import changed; review release staging')
+await rename(join(staging, 'extensions/node_modules'), join(staging, 'extensions/vendor'))
+await writeFile(openSave, extension.replace(bundledImport, '../vendor/browser-fs-access/dist/index.modern.js'))
+
 for (const path of ['drawing-library.js', 'drawing-library.css', 'editor-layout.js', 'library-events.js']) {
   await cp(join(root, 'holm-' + path), join(staging, path))
 }

@@ -87,6 +87,44 @@
       ]
     },
     {
+      "name": "svgedit",
+      "path": "svgedit",
+      "version": "7.5.0-holm.1",
+      "tag": "svgedit/v7.5.0-holm.1",
+      "h1": "h1:pBr/nlZFgNQ4uve7aOH2DiN1iJxNfBDiRSXl8Zh5EyM=",
+      "recipe": "944696b6d2707a50",
+      "files": 283,
+      "size": 3563813,
+      "title": "SVG-Edit",
+      "themeColor": "#22587a",
+      "symbol": "M 18.853332 0.343271 L 23.656729 5.146668 C 24.114424 5.61361 24.114424 6.360914 23.656729 6.827857 L 8.405944 22.078641 L 0 24 L 1.921359 15.594056 L 17.172143 0.343271 C 17.639086 -0.114424 18.38639 -0.114424 18.853332 0.343271 Z M 4.082887 16.794905 L 3.242293 20.757707 L 7.205095 19.917113 L 18.012738 9.10947 L 14.89053 5.987262 Z M 16.571719 4.306074 L 19.693926 7.428281 L 21.375115 5.987262 L 18.132822 2.74497 Z",
+      "maker": "merinm488",
+      "packaged": true,
+      "original": {
+        "name": "SVG-Edit",
+        "maker": "SVG-Edit contributors",
+        "url": "https://github.com/SVG-Edit/svgedit",
+        "release": "v7.5.0",
+        "license": "MIT"
+      },
+      "subtitle": "Vector drawing in your browser",
+      "category": "Design",
+      "featured": false,
+      "description": "Draw with shapes, paths, text, and layers. Open and save SVG files on your device, or sign in to keep private snapshots on your Holm node. The library checks for conflicting saves from another tab.",
+      "access": "Anyone with the app address can edit and use device files. Sign in to access your own private library. Other app members cannot see your drawings.",
+      "whatsNew": "",
+      "screenshots": [
+        {
+          "path": "apps/svgedit/listing/editor.png",
+          "alt": "An illustrated mountain landscape in SVG-Edit with the private drawings menu open.",
+          "width": 1280,
+          "height": 800,
+          "hash": "70655e9ed3aa",
+          "size": 57379
+        }
+      ]
+    },
+    {
       "name": "takenote",
       "path": "takenote",
       "version": "0.7.2-holm.1",

@@ -13,4 +13,18 @@ An independent package of [SVG-Edit v7.5.0](https://github.com/SVG-Edit/svgedit/
 
 The private library accepts up to **256 KiB** of SVG per drawing. Larger drawings can still be saved to your device. Remote resources and URL-driven document loading are disabled; embed images or import them from your device. The package also disables SVG-Edit's browser recovery, so export or save your work before closing the tab or changing accounts. There is no autosave, library deletion, sharing, live collaboration, or cross-node sync.
 
+## Install on Holm
+
+With a Holm node running and configured as the `local` peer, install the prebuilt package:
+
+```sh
+holm @local app install \
+  github.com/merinm488/holm-packaged-apps/svgedit@svgedit/v7.5.0-holm.1 \
+  --host svgedit.holm.localhost
+```
+
+For a different node, replace `@local` and the hostname with your peer name and an available hostname. No local build is needed. You can also [try the live editor](https://mer-svgedit.fazt.sh/).
+
+## Build and test
+
 Build and verify from the repository root as described in [the packaging guide](../../docs/packaging.md). Built redistribution notices are under `dist/svgedit/web/notices/`, including the bundled dependencies and SVG-Edit's license and authors. To regenerate the listing screenshot, leave the disposable browser test node up with `--stay` and run `node apps/svgedit/shots.mjs`.

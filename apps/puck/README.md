@@ -11,7 +11,7 @@
 - If another admin saves first, reload before trying again. The app doesn't merge edits or keep publishing history. Saving needs a sign-in provider configured on the node.
 - Example images and fonts are served locally. Image fields only load files from the same site. Media uploads, Puck AI, Puck Cloud integration, and server-side rendering are left out.
 
-**How it's done:** `build/wrapper/` reuses the [standalone Holm adapter](https://github.com/merinm488/puck/tree/aaea95077f153c9284b1361bab503c5509dbe9c8/holm) around the original Puck `v0.24.2` editor and demo. The build fetches that release without changing its source. `overlay/api/main.js` checks Holm sign-in and stores drafts and published pages on the node.
+**How it's done:** The [Holm wrapper](build/wrapper/) in this repository integrates the original Puck `v0.24.2` editor and demo without changing upstream source. The [Holm API](overlay/api/main.js) checks sign-in and stores drafts and published pages on the node.
 
 ## Install on Holm
 

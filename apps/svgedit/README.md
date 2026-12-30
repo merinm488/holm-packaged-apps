@@ -19,7 +19,7 @@ With a Holm node running and configured as the `local` peer, install the prebuil
 
 ```sh
 holm @local app install \
-  github.com/merinm488/holm-packaged-apps/svgedit@svgedit/v7.5.0-holm.1 \
+  github.com/merinm488/holm-packaged-apps/svgedit@svgedit/v7.5.0-holm.2 \
   --host svgedit.holm.localhost
 ```
 

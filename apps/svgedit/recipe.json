@@ -1,6 +1,6 @@
 {
   "app": "svgedit",
-  "version": "7.5.0-holm.1",
+  "version": "7.5.0-holm.2",
   "title": "SVG-Edit",
   "description": "Draw and edit SVGs in your browser and optionally save them to a private drawing library.",
   "themeColor": "#22587a",
@@ -31,7 +31,7 @@
       "npm ci --include=dev --ignore-scripts --no-audit --no-fund",
       "npm run build",
       "node holm-stage.mjs",
-      "test -L LICENSE || ln -s LICENSE-MIT.txt LICENSE"
+      "test -z \"$(git ls-files -- LICENSE)\"; if test -L LICENSE; then test \"$(readlink LICENSE)\" = LICENSE-MIT.txt; rm LICENSE; fi; cp LICENSE-MIT.txt LICENSE"
     ]
   },
   "copy": [

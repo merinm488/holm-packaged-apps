@@ -12,9 +12,21 @@
 
 Only Collections sync. Drafts, settings, history, and results do not sync; local browser data may be accessible to anyone who can use that browser profile. Signed-in storage rejects non-empty request headers, and tab header persistence is disabled. Don't put secrets in query text or variables. Review clipboard copies and exported JSON before sending them: GraphiQL exports its in-memory view, which can include variables, guest headers, and changes that did not sync. Sync is limited to 256 KiB per save. Previously created hosted share links no longer open shared operations. There is no automatic migration from other installs.
 
-## Deploy to your own Holm node
+## Install on Holm
 
-The live demo has no external GraphQL endpoint configured. To install a separate copy, build and deploy from the repository root with Node.js 22.12+ and the Holm CLI. Replace the peer and host with your own:
+With a Holm node running and configured as the `local` peer, install the prebuilt package:
+
+```sh
+holm @local app install \
+  github.com/merinm488/holm-packaged-apps/graphiql@graphiql/v6.1.2-holm.1 \
+  --host graphiql.holm.localhost
+```
+
+No local build is needed. Open the URL Holm reports. Replace the peer and hostname for a different node, or omit `@graphiql/v6.1.2-holm.1` to use the version in the package index. The live demo and the prebuilt package start without an external endpoint configured.
+
+## Build from source
+
+To build a custom copy, run these commands from the repository root with Node.js 22.12+ and the Holm CLI. Replace the peer and host with your own:
 
 ```sh
 node scripts/build.mjs graphiql

@@ -1,0 +1,14 @@
+{
+  "web": {
+    "spa": true,
+    "inject": { "head": false, "analytics": false },
+    "headers": [{
+      "path": "/*",
+      "set": {
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+      }
+    }]
+  },
+  "connectedAgents": false
+}

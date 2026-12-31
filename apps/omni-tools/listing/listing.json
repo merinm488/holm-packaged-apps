@@ -1,0 +1,7 @@
+{
+  "subtitle": "Everyday tools in your browser",
+  "category": "Utilities",
+  "description": "Format JSON, make a QR code, work with images and PDFs, and run other everyday utilities without uploading your files. Optionally sign in to sync private favorite tools on your Holm node.",
+  "access": "Anyone with the app address can use the tools. Signed-in members can see and edit only their own favorite tools. Tool inputs and files are not saved to Holm.",
+  "screenshots": [{ "file": "editor.png", "alt": "The OmniTools JSON formatter with fictional observatory data and the Holm account menu open." }]
+}

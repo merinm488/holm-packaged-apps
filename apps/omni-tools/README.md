@@ -1,0 +1,33 @@
+# OmniTools for Holm
+
+An independent package of [OmniTools v0.7.0](https://github.com/iib0011/omni-tools/tree/v0.7.0) (MIT). The build uses aliases and build-output configuration; it does not edit upstream source.
+
+## What works
+
+- Use available tools without an account, including text and list transformations, JSON and CSV tools, QR generation, image editing, and several PDF utilities. Monaco and the PDF form worker are served locally.
+- The Holm account button offers **Sign in** or **Sign out** and shows the signed-in member's Holm avatar. Sign-in requires a provider configured for the app host. The app does not contact a provider until you choose to sign in.
+- While signed in, favorite tool IDs sync automatically. Signing in does not import browser-local favorites; signing out restores them. Other members cannot read your favorites through the app. The node operator controls the node and its backups. Tool inputs, files, and results stay in the browser; theme and language are not synced.
+
+## What differs or doesn't work
+
+- Audio and video tools, FFmpeg-dependent image resize and rotation, AI background removal, OCR, Ghostscript PDF compression and protection, and the full PDF editor are not included. They use non-permissive runtimes or remote assets that this package does not bundle. PDF form editing is still available.
+- HEIC requires native decoding in the browser; otherwise convert the file on your device first. Not every PDF or image format is covered by browser testing.
+- The navbar uses local icons and leaves out upstream's GitHub star embed, Discord, and translation links. Other Iconify glyphs are replaced with bundled Material icons. Runtime network permissions are limited to the app's own host.
+
+## Build and test
+
+From the repository root, with Node 22 or newer and the Holm CLI:
+
+```sh
+node scripts/check.mjs omni-tools
+node scripts/build.mjs omni-tools
+holm app validate dist/omni-tools --spec-v1
+```
+
+After reviewing `holm license show`, opt in to a disposable node and run the Chromium checks:
+
+```sh
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs omni-tools
+```
+
+This package has not been published as an installable release. See [the packaging guide](../../docs/packaging.md) for local deployment.

@@ -1,0 +1,40 @@
+{
+  "app": "omni-tools",
+  "version": "0.7.0-holm.1",
+  "title": "OmniTools",
+  "description": "Browser-based utilities for text, data, images, PDFs, and everyday calculations.",
+  "themeColor": "#111827",
+  "upstream": {
+    "name": "OmniTools",
+    "maker": "iib0011",
+    "repo": "https://github.com/iib0011/omni-tools",
+    "tag": "v0.7.0",
+    "commit": "5f8f4c7b92060f904b40fafb0649701921fe7746",
+    "license": "MIT"
+  },
+  "changes": "Adds a Holm avatar menu and member-private favorites sync. Serves tools and assets locally and omits tools that need non-permissive runtimes or unbundled remote assets.",
+  "build": {
+    "node": "22",
+    "env": {},
+    "add": {
+      "build/bundle.mjs": "holm-build/bundle.mjs",
+      "build/navbar.jsx": "holm-build/navbar.jsx",
+      "build/session.mjs": "holm-build/session.mjs",
+      "build/bookmark-view.jsx": "holm-build/bookmark-view.jsx",
+      "build/icons.jsx": "holm-build/icons.jsx",
+      "build/heic.mjs": "holm-build/heic.mjs",
+      "build/monaco.mjs": "holm-build/monaco.mjs",
+      "build/compression.mjs": "holm-build/compression.mjs",
+      "build/pdf.jsx": "holm-build/pdf.jsx",
+      "build/Quicksand-OFL.txt": "holm-build/Quicksand-OFL.txt"
+    },
+    "run": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "node holm-build/bundle.mjs"
+    ]
+  },
+  "copy": [
+    { "from": "dist", "to": "web", "skip": ["_redirects", "gs.js"] }
+  ],
+  "forbid": ["ghbtns.com", "cdn-wasm.b-cdn.net", "staticimgly.com", "cdnjs.cloudflare.com/ajax/libs/pdf.js", "unpkg.com/@ffmpeg/core", "api.iconify.design"]
+}

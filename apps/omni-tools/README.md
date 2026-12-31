@@ -2,6 +2,8 @@
 
 An independent package of [OmniTools v0.7.0](https://github.com/iib0011/omni-tools/tree/v0.7.0) (MIT). The build uses aliases and build-output configuration; it does not edit upstream source.
 
+[Try the live demo](https://mer-omni-tools.fazt.sh/).
+
 ## What works
 
 - Use available tools without an account, including text and list transformations, JSON and CSV tools, QR generation, image editing, and several PDF utilities. Monaco and the PDF form worker are served locally.

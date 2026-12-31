@@ -21,7 +21,18 @@ The editor is public to anyone with the address. Saved code and settings live in
 - CodeMirror assets, Hack, and the Latin subset of Fira Code are bundled locally. Other fonts in Carbon's selector use a matching installed font if present or fall back to monospace. Custom themes and presets are device-local.
 - App requests stay on the app's origin. Clicking a link to upstream source or explicitly using the node's sign-in flow is separate from the editor's requests. Configure your Holm node's sign-in provider to enable account features.
 
-## Build and try
+## Install on Holm (no build required)
+
+With your target Holm node configured as the `local` peer:
+
+```sh
+holm @local app install github.com/merinm488/holm-packaged-apps/carbon \
+  --host carbon.holm.localhost
+```
+
+This installs the version listed in the catalog on `main`. To pin **4.9.10-holm.1**, use `github.com/merinm488/holm-packaged-apps/carbon@carbon/v4.9.10-holm.1` instead. Replace the peer and hostname for your own node, then open the URL Holm reports.
+
+## Build and try from source
 
 With Node 22, Git, the Holm CLI, and Chrome or Chromium:
 

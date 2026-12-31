@@ -3,6 +3,44 @@
   "repository": "github.com/merinm488/holm-packaged-apps",
   "apps": [
     {
+      "name": "carbon",
+      "path": "carbon",
+      "version": "4.9.10-holm.1",
+      "tag": "carbon/v4.9.10-holm.1",
+      "h1": "h1:9xkyRFfa4mylygQ0j+eaKRUWoQDPvL6rCC5lMUD2pbc=",
+      "recipe": "f15b27fa49e1b095",
+      "files": 34,
+      "size": 4037708,
+      "title": "Carbon",
+      "themeColor": "#151718",
+      "symbol": "M 7.2 4.8 L 9.6 7.2 L 4.8 12 L 9.6 16.8 L 7.2 19.2 L 0 12 Z M 16.8 4.8 L 24 12 L 16.8 19.2 L 14.4 16.8 L 19.2 12 L 14.4 7.2 Z",
+      "maker": "merinm488",
+      "packaged": true,
+      "original": {
+        "name": "Carbon",
+        "maker": "The Carbon authors",
+        "url": "https://github.com/carbon-app/carbon",
+        "release": "4.9.10",
+        "license": "MIT"
+      },
+      "subtitle": "Source code to images",
+      "category": "Developer tools",
+      "featured": false,
+      "description": "Turn a code snippet into a styled PNG or SVG. Customize the language, theme, background, and window frame in the browser. Sign in to keep a private snippet library on your Holm node.",
+      "access": "Anyone with the app address can edit and export without signing in. Signed-in members can save snippets that only their own account can open through the app.",
+      "whatsNew": "First package: local image exports and private Holm snippets.",
+      "screenshots": [
+        {
+          "path": "apps/carbon/listing/editor.png",
+          "alt": "Carbon editing a sample JavaScript snippet, with the Holm account menu open above the preview.",
+          "width": 1280,
+          "height": 800,
+          "hash": "1259c6fd987c",
+          "size": 86691
+        }
+      ]
+    },
+    {
       "name": "graphiql",
       "path": "graphiql",
       "version": "6.1.2-holm.1",

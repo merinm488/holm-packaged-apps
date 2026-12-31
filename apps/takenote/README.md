@@ -38,7 +38,16 @@ node scripts/build.mjs takenote
 holm @your-peer app deploy dist/takenote --spec-v1 --host notes.example.com
 ```
 
-In an MCP client such as Claude or ChatGPT, add `https://notes.example.com/_holm/mcp` as a remote connector, using your deployed app’s hostname. Sign in to Holm and approve the access you want. Use a client that supports Holm’s OAuth flow, and a URL your client can reach. Manage or revoke access at `https://notes.example.com/_holm/connect/connections`.
+In an MCP client such as Claude or ChatGPT, add `https://mer-takenote.fazt.sh/_holm/mcp` as a remote connector, or substitute your own app’s hostname. For Pi, run:
+
+```sh
+pi mcp add takenote-live \
+  --url https://mer-takenote.fazt.sh/_holm/mcp \
+  --oauth-client-registration dcr
+pi mcp login takenote-live
+```
+
+If Pi is already open, run `/reload`, then use `/mcp` to check the connection. Sign in to Holm and approve the access you want. You can manage or revoke access in [TakeNote’s AI connections](https://mer-takenote.fazt.sh/_holm/connect/connections).
 
 | Access | Tools |
 | --- | --- |
@@ -46,6 +55,7 @@ In an MCP client such as Claude or ChatGPT, add `https://notes.example.com/_holm
 | **Make changes** | `notes_create`, `notes_update` (replace or append text, categorize/uncategorize, set favorites, edit the scratchpad), `notes_trash`, `notes_restore`, `categories_create`, `categories_rename` |
 | **Risky actions** | `notes_delete` (only from Trash), `trash_empty`, `categories_delete` (keeps the notes, uncategorized) |
 
+Try: *“Create a packing checklist in TakeNote and mark it as a favorite.”* The connector receives the data it reads. Approve **Risky actions** only if you want it to remove categories or permanently delete notes; TakeNote does not prompt again on each tool call.
 
 Every write needs the latest `expectedRevision` returned by a tool and a fresh `idempotency_key` (reuse it only to retry the same call). If TakeNote returns `REVISION_CONFLICT`, read the current workspace before trying again. Agent writes use the same revision as browser autosave: reload an older editor tab before continuing, and export any unsaved work first. MCP does not change browser preferences or add sharing.
 

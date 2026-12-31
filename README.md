@@ -4,7 +4,7 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 
 | App | Notes | Preview |
 | --- | --- | --- |
-| [TakeNote](apps/takenote/) | Holm sign-in and private, per-account autosave for notes and categories, replacing GitHub repository sync. | [Live demo](https://mer-takenote.fazt.sh) |
+| [TakeNote](apps/takenote/) | Holm sign-in, private per-account autosave, and [MCP tools for notes and categories](apps/takenote/#connect-an-ai-assistant) on the live demo. | [Live demo](https://mer-takenote.fazt.sh) |
 | [JS Paint](apps/jspaint/) | Optional Holm sign-in with a private drawing library. Signed-out users can still open and save device files. | [Live demo](https://mer-jspaint.fazt.sh) |
 | [Puck](apps/puck/) | Holm sign-in, drafts shared among app admins, and explicit publishing to public pages. | [Live demo](https://mer-puck.fazt.sh/) |
 | [Wireflow](apps/wireflow/) | Browser-based flow editing with optional Holm sign-in and private diagram copies. | [Live demo](https://mer-wireflow.fazt.sh/) |

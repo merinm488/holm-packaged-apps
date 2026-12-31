@@ -16,6 +16,18 @@ An independent package of [OmniTools v0.7.0](https://github.com/iib0011/omni-too
 - HEIC requires native decoding in the browser; otherwise convert the file on your device first. Not every PDF or image format is covered by browser testing.
 - The navbar uses local icons and leaves out upstream's GitHub star embed, Discord, and translation links. Other Iconify glyphs are replaced with bundled Material icons. Runtime network permissions are limited to the app's own host.
 
+## Install on Holm
+
+With your Holm node configured as the `local` peer, install the prebuilt release:
+
+```sh
+holm @local app install \
+  github.com/merinm488/holm-packaged-apps/omni-tools@omni-tools/v0.7.0-holm.1 \
+  --host omni-tools.holm.localhost
+```
+
+No local build is needed. Replace the peer and hostname to install on another node, and open the URL Holm reports. Keep the explicit version tag.
+
 ## Build and test
 
 From the repository root, with Node 22 or newer and the Holm CLI:
@@ -32,4 +44,4 @@ After reviewing `holm license show`, opt in to a disposable node and run the Chr
 HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs omni-tools
 ```
 
-This package has not been published as an installable release. See [the packaging guide](../../docs/packaging.md) for local deployment.
+See [the packaging guide](../../docs/packaging.md) for local deployment from source.

@@ -79,6 +79,44 @@
       ]
     },
     {
+      "name": "omni-tools",
+      "path": "omni-tools",
+      "version": "0.7.0-holm.1",
+      "tag": "omni-tools/v0.7.0-holm.1",
+      "h1": "h1:pfhlyiVmaJuk2sV5xYpDaw9UeP6bOGmlBa+m3GPavnU=",
+      "recipe": "bfe81e4b842ad091",
+      "files": 437,
+      "size": 24519714,
+      "title": "OmniTools",
+      "themeColor": "#111827",
+      "symbol": "M 0 0 L 9.6 0 L 9.6 9.6 L 0 9.6 Z M 14.4 0 L 24 0 L 24 9.6 L 14.4 9.6 Z M 0 14.4 L 9.6 14.4 L 9.6 24 L 0 24 Z M 18 14.4 L 20.4 14.4 L 20.4 18 L 24 18 L 24 20.4 L 20.4 20.4 L 20.4 24 L 18 24 L 18 20.4 L 14.4 20.4 L 14.4 18 L 18 18 Z",
+      "maker": "Merin Mathew",
+      "packaged": true,
+      "original": {
+        "name": "OmniTools",
+        "maker": "iib0011",
+        "url": "https://github.com/iib0011/omni-tools",
+        "release": "v0.7.0",
+        "license": "MIT"
+      },
+      "subtitle": "Everyday tools in your browser",
+      "category": "Utilities",
+      "featured": false,
+      "description": "Format JSON, make a QR code, work with images and PDFs, and run other everyday utilities without uploading your files. Optionally sign in to sync private favorite tools on your Holm node.",
+      "access": "Anyone with the app address can use the tools. Signed-in members can see and edit only their own favorite tools. Tool inputs and files are not saved to Holm.",
+      "whatsNew": "",
+      "screenshots": [
+        {
+          "path": "apps/omni-tools/listing/editor.png",
+          "alt": "The OmniTools JSON formatter with fictional observatory data and the Holm account menu open.",
+          "width": 1280,
+          "height": 800,
+          "hash": "9500a7deba71",
+          "size": 58998
+        }
+      ]
+    },
+    {
       "name": "puck",
       "path": "puck",
       "version": "0.24.2-holm.1",

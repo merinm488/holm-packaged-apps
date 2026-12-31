@@ -1,0 +1,40 @@
+{
+  "app": "super-productivity",
+  "version": "21.0.0-holm.1",
+  "title": "Super Productivity",
+  "description": "Plan your day, manage tasks, and track time in your browser.",
+  "themeColor": "#0b77d2",
+  "upstream": {
+    "name": "Super Productivity",
+    "maker": "Johannes Millan and contributors",
+    "repo": "https://github.com/super-productivity/super-productivity",
+    "tag": "v21.0.0",
+    "commit": "3a011d3cb6b7706a976f10861647687b27c814db",
+    "license": "MIT"
+  },
+  "changes": "Adds a Holm account menu and private manual backups. Tasks stay in the browser; external integrations and automatic sync are unavailable.",
+  "build": {
+    "node": "22",
+    "env": {
+      "NG_CLI_ANALYTICS": "false"
+    },
+    "add": {
+      "build/wrap.mjs": ".holm-build/wrap.mjs",
+      "build/holm-account.js": ".holm-build/holm-account.js",
+      "build/holm-account.css": ".holm-build/holm-account.css"
+    },
+    "run": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "node_modules/.bin/ts-patch install",
+      "npm run env -- --ensure",
+      "npm run sync-core:build && npm run sync-providers:build && npm run shared-schema:build && npm run plugin-api:build",
+      "node_modules/.bin/ng build --configuration productionWeb --source-map=false --base-href /",
+      "node .holm-build/wrap.mjs"
+    ]
+  },
+  "copy": [
+    { "from": "dist/browser", "to": "web" },
+    { "from": "dist/3rdpartylicenses.txt", "to": "THIRD-PARTY-LICENSES.txt" },
+    { "from": "src/app/ui/mentions/LICENSE", "to": "MENTIONS-LICENSE.txt" }
+  ]
+}

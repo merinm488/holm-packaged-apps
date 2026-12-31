@@ -12,6 +12,17 @@ Tasks, settings, and time tracking stay in your browser unless you explicitly ex
 
 There is no automatic backup, cross-device sync, merge, or shared workspace. The same-origin policy blocks external sync, network integrations, and remotely hosted assets. Upstream settings for these features may still be visible. This build does not ship the optional bundled plugins or desktop- and mobile-native features. Chromium can log a View Transition error when you use Back from the node login page; the app still loads.
 
+## Install on Holm (no build required)
+
+Replace `my-node` and `super-productivity.example.com` with your configured Holm peer and an allowed hostname:
+
+```sh
+holm @my-node app install github.com/merinm488/holm-packaged-apps/super-productivity@super-productivity/v21.0.0-holm.1 \
+  --host super-productivity.example.com
+```
+
+Holm downloads and deploys the prebuilt app from the tag. You do not need Node or the upstream source.
+
 ## Build and check
 
 From the repository root, with Node 22 or later and the Holm CLI:

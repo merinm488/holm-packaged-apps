@@ -201,6 +201,44 @@
       ]
     },
     {
+      "name": "super-productivity",
+      "path": "super-productivity",
+      "version": "21.0.0-holm.1",
+      "tag": "super-productivity/v21.0.0-holm.1",
+      "h1": "h1:mfLOJ2A1vx9H9f6wPhDnIixk6O8X9RBQ9vLBlZiRZoI=",
+      "recipe": "78aff1eed32112f6",
+      "files": 378,
+      "size": 20307674,
+      "title": "Super Productivity",
+      "themeColor": "#0b77d2",
+      "symbol": "M 1 5 L 3 7 L 6 3 L 8 4.5 L 3.3 10 L 0 6.5 Z M 10 5 H 24 V 8 H 10 Z M 1 14 L 3 16 L 6 12 L 8 13.5 L 3.3 19 L 0 15.5 Z M 10 14 H 24 V 17 H 10 Z",
+      "maker": "merinm488",
+      "packaged": true,
+      "original": {
+        "name": "Super Productivity",
+        "maker": "Johannes Millan and contributors",
+        "url": "https://github.com/super-productivity/super-productivity",
+        "release": "v21.0.0",
+        "license": "MIT"
+      },
+      "subtitle": "Tasks, planning, and time tracking",
+      "category": "Productivity",
+      "featured": false,
+      "description": "Plan the day with task lists and track time in your browser. Optionally save and download a private JSON backup with Holm. There is no automatic sync.",
+      "access": "Anyone with the app address can use the planner. Work stays in the browser profile, not the Holm account. Only the signed-in member can access their uploaded backup through the app.",
+      "whatsNew": "First package: browser-local planner, Holm sign-in and avatar, and one manual backup per member.",
+      "screenshots": [
+        {
+          "path": "apps/super-productivity/listing/planner.png",
+          "alt": "Super Productivity's Today list with sample tasks and the Holm account avatar",
+          "width": 1280,
+          "height": 800,
+          "hash": "9a9d0458cb9a",
+          "size": 35886
+        }
+      ]
+    },
+    {
       "name": "svgedit",
       "path": "svgedit",
       "version": "7.5.0-holm.2",

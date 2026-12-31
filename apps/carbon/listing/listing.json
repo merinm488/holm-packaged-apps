@@ -1,0 +1,10 @@
+{
+  "subtitle": "Source code to images",
+  "category": "Developer tools",
+  "description": "Turn a code snippet into a styled PNG or SVG. Customize the language, theme, background, and window frame in the browser. Sign in to keep a private snippet library on your Holm node.",
+  "access": "Anyone with the app address can edit and export without signing in. Signed-in members can save snippets that only their own account can open through the app.",
+  "whatsNew": "First package: local image exports and private Holm snippets.",
+  "screenshots": [
+    { "file": "editor.png", "alt": "Carbon editing a sample JavaScript snippet, with the Holm account menu open above the preview." }
+  ]
+}

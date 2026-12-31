@@ -11,6 +11,7 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 | [SVG-Edit](apps/svgedit/) | Browser-based SVG editing with device-file actions and an optional private drawing library on Holm. | [Live demo](https://mer-svgedit.fazt.sh/) |
 | [GraphiQL](apps/graphiql/) | GraphQL editor with a browser-local demo and optional private Collections on Holm. | [Live demo](https://mer-graphiql.fazt.sh/) |
 | [OmniTools](apps/omni-tools/) | Browser-based utilities with optional Holm sign-in and private favorites sync. | [Live demo](https://mer-omni-tools.fazt.sh/) |
+| [Carbon](apps/carbon/) | Code-to-image editor with local PNG/SVG export, optional Holm sign-in, and private snippets. | [Live demo](https://mer-carbon.fazt.sh/) |
 
 Each package builds from a pinned upstream release or commit without editing its source. `apps/<name>/` contains the recipe, Holm integration, browser tests, and listing assets. The fetched source in `work/` and built packages in `dist/` are not committed to the source branches.
 

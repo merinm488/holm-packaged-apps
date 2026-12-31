@@ -1,5 +1,7 @@
 # Super Productivity for Holm
 
+[Try the live demo](https://mer-super-productivity.fazt.sh/).
+
 This independent package builds the MIT-licensed [Super Productivity v21.0.0](https://github.com/super-productivity/super-productivity/releases/tag/v21.0.0) web app without patching its source. Use it for local tasks, planning, and time tracking. No Holm account is needed to use the planner.
 
 ## What Holm adds
@@ -17,11 +19,11 @@ There is no automatic backup, cross-device sync, merge, or shared workspace. The
 Replace `my-node` and `super-productivity.example.com` with your configured Holm peer and an allowed hostname:
 
 ```sh
-holm @my-node app install github.com/merinm488/holm-packaged-apps/super-productivity@super-productivity/v21.0.0-holm.1 \
+holm @my-node app install github.com/merinm488/holm-packaged-apps/super-productivity \
   --host super-productivity.example.com
 ```
 
-Holm downloads and deploys the prebuilt app from the tag. You do not need Node or the upstream source.
+Holm downloads the prebuilt release listed in the catalog on `main`. To pin **21.0.0-holm.1**, use `github.com/merinm488/holm-packaged-apps/super-productivity@super-productivity/v21.0.0-holm.1` instead. You do not need Node or the upstream source.
 
 ## Build and check
 

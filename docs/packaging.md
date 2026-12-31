@@ -48,7 +48,23 @@ holm license show
 HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs "<name>"
 ```
 
-After review and verification, merge the recipe into `main` and link its `apps/<name>/` folder from the main README table. Keep fetched source and built files out of Git.
+## 4. Publish a prebuilt release
+
+After review and verification, run this from your package branch with the verified build still in `dist/<name>/`:
+
+```sh
+node scripts/release.mjs "<name>"
+```
+
+This creates a local `<name>/v<version>` tag containing the built app and updates `index.json` with its version and checksum. It does not push anything. Keep fetched source and built files off source branches. Commit the catalog update, add no-build install instructions to the app README, and link the package from the main README table. After approval, publish the tag and merge the source and catalog changes into `main`. Do not move a published version tag; make a new package revision instead.
+
+Test installation from the published tag on a disposable node. Once the catalog entry is on `main`, Holm can also install the app without an explicit tag:
+
+```sh
+holm @my-node app install "github.com/merinm488/holm-packaged-apps/<name>" --host app.example.com
+```
+
+Replace the peer, app name, and hostname for your node.
 
 ## Repository shape
 

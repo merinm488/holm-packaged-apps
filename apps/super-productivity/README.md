@@ -10,11 +10,11 @@ Tasks, settings, and time tracking stay in your browser unless you enable sync o
 
 ## Experimental Holm sync (browser only)
 
-The `21.0.0-holm.2` source candidate adds **Holm** in **Configure Sync**. Open the sync button, choose **Use WebDAV, Dropbox or a folder**, then select **Holm** in the provider dropdown. If you sign in from there, the app reopens Configure Sync with Holm selected. It does not enable sync until you save. Enter the same encryption password on each browser; Holm does not receive it. This uses the app's existing file-sync engine, with same-origin, member-private storage and revision checks for concurrent writes. Browser sync is opt-in and separate from manual backup.
+Release `21.0.0-holm.2` adds **Holm** in **Configure Sync**. Open the sync button, choose **Use WebDAV, Dropbox or a folder**, then select **Holm** in the provider dropdown. If you sign in from there, the app reopens Configure Sync with Holm selected. It does not enable sync until you save. Enter the same encryption password on each browser; Holm does not receive it. This uses the app's existing file-sync engine, with same-origin, member-private storage and revision checks for concurrent writes. Browser sync is opt-in and separate from manual backup.
 
 Start with one populated browser and a fresh profile on the other. If two devices already have independent data, first sync stops instead of offering to replace either side. Choose **Download this device's backup**, cancel, and export the other device separately. Treat those downloads as private: they are plaintext. The [read-only triage tool](first-sync-migration.md) can compare the exports but cannot merge them. Do not import one over the other to combine tasks.
 
-The configured browser workspace stays bound to the Holm member who enabled sync. A different session cannot access it through sync. Signing out does not erase browser-local work; keep different Holm accounts in separate browser profiles. There is no account-rebind workflow. Holm sync uses the single-file (v2) protocol; Surgical/split-file sync, force overwrite, native clients, and external network integrations are unavailable. Each sync write is limited to 768 KiB of request JSON, or less if the node applies a tighter limit. Recovery, password rotation, and large real workspaces have not been fully verified; use the candidate with sample data first. The classic empty Today illustration, hint, and **Add more** button are also restored.
+The configured browser workspace stays bound to the Holm member who enabled sync. A different session cannot access it through sync. Signing out does not erase browser-local work; keep different Holm accounts in separate browser profiles. There is no account-rebind workflow. Holm sync uses the single-file (v2) protocol; Surgical/split-file sync, force overwrite, native clients, and external network integrations are unavailable. Each sync write is limited to 768 KiB of request JSON, or less if the node applies a tighter limit. Recovery, password rotation, and large real workspaces have not been fully verified; try sync with sample data before relying on it. The classic empty Today illustration, hint, and **Add more** button are also restored.
 
 ## Other limitations
 
@@ -31,7 +31,7 @@ holm @local app install github.com/merinm488/holm-packaged-apps/super-productivi
 
 Use an available hostname if that one is already in use. If your local node is configured as a CLI peer, use `holm @local app install` instead. For a remote node, use `holm @my-node app install` and a hostname allowed on that node.
 
-Holm downloads the prebuilt release listed in the catalog on `main`. That release is **21.0.0-holm.1**, with manual backup only. To pin it explicitly, use `github.com/merinm488/holm-packaged-apps/super-productivity@super-productivity/v21.0.0-holm.1`. You do not need Node or the upstream source. The live demo runs the **21.0.0-holm.2** sync candidate, which is not yet available as a prebuilt release.
+Holm downloads the prebuilt release listed in the catalog on `main`: **21.0.0-holm.2**, with opt-in encrypted sync and manual backups. To pin it explicitly, use `github.com/merinm488/holm-packaged-apps/super-productivity@super-productivity/v21.0.0-holm.2`. You do not need Node or the upstream source. The previous **21.0.0-holm.1** tag is still available for manual backup without sync.
 
 ## Build and check
 

@@ -1,3 +1,5 @@
+import sync from './sync.js';
+
 const sessionPath = '/api/holm-session';
 const backupPath = '/api/holm-backup';
 const storageKey = 'backups/super-productivity.json';
@@ -11,6 +13,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith('/api/holm-sync/')) return sync.fetch(request, env);
     if (!path.startsWith('/api/')) return env.holm.web.fetch(request);
     if (path !== sessionPath && path !== backupPath) return empty(404);
     const methods = path === sessionPath ? ['GET'] : ['GET', 'PUT', 'DELETE'];

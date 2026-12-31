@@ -1,9 +1,9 @@
 {
   "subtitle": "Tasks, planning, and time tracking",
   "category": "Productivity",
-  "description": "Plan the day with task lists and track time in your browser. Optionally save and download a private JSON backup with Holm. There is no automatic sync.",
-  "access": "Anyone with the app address can use the planner. Work stays in the browser profile, not the Holm account. Only the signed-in member can access their uploaded backup through the app.",
-  "whatsNew": "First package: browser-local planner, Holm sign-in and avatar, and one manual backup per member.",
+  "description": "Plan the day with task lists and track time in your browser. Holm sign-in adds private manual backups and experimental encrypted browser sync.",
+  "access": "Anyone with the app address can use the planner. Local work stays in the browser profile. Sync and manual backups are opt-in and scoped to the signed-in Holm member.",
+  "whatsNew": "Adds experimental Holm sync, safe export on first-sync conflict, and the classic empty Today screen.",
   "screenshots": [
     { "file": "planner.png", "alt": "Super Productivity's Today list with sample tasks and the Holm account avatar" }
   ]

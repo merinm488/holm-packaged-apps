@@ -1,0 +1,14 @@
+{
+  "sync": {
+    "L_PROVIDER": "Holm (experimental, browser only)",
+    "INFO_TEXT": "Sign in to this Holm app to set up sync. A password encrypts your data before upload. If another device has different unsynced work, first sync can stop and offer a local backup. Sync is experimental and supported only in the browser.",
+    "BTN_SIGN_IN": "Sign in to Holm",
+    "SIGN_IN_REQUIRED": "Sign in to the Holm app with the account you want to sync, then try again.",
+    "ENCRYPTION_REQUIRED": "Set an encryption password to enable Holm sync. Nothing has been uploaded.",
+    "ENCRYPTION_SETUP_INTRO": "Set a password to encrypt your data before upload. Encryption is required for Holm sync. If you forget the password, the server cannot recover your data.",
+    "FIRST_CONFLICT": "This Holm account and this device have different starting data. There is no safe automatic merge. Neither Keep local nor Keep remote is available here: either could discard work. Download a plaintext backup of this device, cancel, and export the other device too. Keep both copies private; reconcile your data before attempting sync again. Import from File replaces data and is NOT a merge.",
+    "EXPORT_LOCAL": "Download this device's backup",
+    "EXPORT_ERROR": "Could not export this device's data. Sync remains stopped; do not clear either device."
+  },
+  "todayHint": "Today shows what you plan to do today. Add a task here, or plan one from your Inbox or the Planner."
+}

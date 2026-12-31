@@ -1,6 +1,6 @@
 {
   "app": "super-productivity",
-  "version": "21.0.0-holm.1",
+  "version": "21.0.0-holm.2",
   "title": "Super Productivity",
   "description": "Plan your day, manage tasks, and track time in your browser.",
   "themeColor": "#0b77d2",
@@ -12,7 +12,7 @@
     "commit": "3a011d3cb6b7706a976f10861647687b27c814db",
     "license": "MIT"
   },
-  "changes": "Adds a Holm account menu and private manual backups. Tasks stay in the browser; external integrations and automatic sync are unavailable.",
+  "changes": "Adds opt-in encrypted Holm browser sync, the Holm account menu, and private manual backups. External integrations and native sync are unavailable.",
   "build": {
     "node": "22",
     "env": {
@@ -21,20 +21,52 @@
     "add": {
       "build/wrap.mjs": ".holm-build/wrap.mjs",
       "build/holm-account.js": ".holm-build/holm-account.js",
-      "build/holm-account.css": ".holm-build/holm-account.css"
+      "build/holm-account.css": ".holm-build/holm-account.css",
+      "recipe.json": ".holm-build/recipe.json",
+      "build/angular.mjs": ".holm-build/angular.mjs",
+      "build/holm-sync/en.json": ".holm-build/holm-sync-en.json",
+      "build/holm-sync/horizon.svg": ".holm-build/horizon.svg",
+      "build/holm-sync/horizon-dark.svg": ".holm-build/horizon-dark.svg",
+      "build/holm-sync/holm-build.const.ts": "src/app/op-log/sync-providers/holm/holm-build.const.ts",
+      "build/holm-sync/holm.ts": "src/app/op-log/sync-providers/holm/holm.ts",
+      "build/holm-sync/transport.ts": "src/app/op-log/sync-providers/holm/transport.ts",
+      "build/holm-sync/text.ts": "src/app/op-log/sync-providers/holm/text.ts",
+      "build/holm-sync/atomic-snapshot-capable.ts": "src/app/op-log/sync-providers/file-based/atomic-snapshot-capable.ts",
+      "build/aliases/features/config/form-cfgs/sync-form.const.ts": "src/app/features/config/form-cfgs/holm-alias.sync-form.const.ts",
+      "build/aliases/features/work-view/work-view.component.html": "src/app/features/work-view/holm-alias.work-view.component.html",
+      "build/aliases/features/work-view/work-view.component.ts": "src/app/features/work-view/holm-alias.work-view.component.ts",
+      "build/aliases/imex/sync/dialog-enable-encryption/dialog-enable-encryption.component.html": "src/app/imex/sync/dialog-enable-encryption/holm-alias.dialog-enable-encryption.component.html",
+      "build/aliases/imex/sync/dialog-enable-encryption/dialog-enable-encryption.component.ts": "src/app/imex/sync/dialog-enable-encryption/holm-alias.dialog-enable-encryption.component.ts",
+      "build/aliases/imex/sync/dialog-sync-cfg/dialog-sync-cfg.component.ts": "src/app/imex/sync/dialog-sync-cfg/holm-alias.dialog-sync-cfg.component.ts",
+      "build/aliases/imex/sync/dialog-sync-conflict/dialog-sync-conflict.component.html": "src/app/imex/sync/dialog-sync-conflict/holm-alias.dialog-sync-conflict.component.html",
+      "build/aliases/imex/sync/dialog-sync-conflict/dialog-sync-conflict.component.ts": "src/app/imex/sync/dialog-sync-conflict/holm-alias.dialog-sync-conflict.component.ts",
+      "build/aliases/imex/sync/sync-config.service.ts": "src/app/imex/sync/holm-alias.sync-config.service.ts",
+      "build/aliases/op-log/sync-providers/file-based/file-based-sync-adapter.service.ts": "src/app/op-log/sync-providers/file-based/holm-alias.file-based-sync-adapter.service.ts",
+      "build/aliases/op-log/sync-providers/provider.const.ts": "src/app/op-log/sync-providers/holm-alias.provider.const.ts",
+      "build/aliases/op-log/sync-providers/sync-providers.factory.ts": "src/app/op-log/sync-providers/holm-alias.sync-providers.factory.ts",
+      "build/aliases/op-log/sync/operation-sync.util.ts": "src/app/op-log/sync/holm-alias.operation-sync.util.ts"
     },
     "run": [
       "npm ci --ignore-scripts --no-audit --no-fund",
       "node_modules/.bin/ts-patch install",
       "npm run env -- --ensure",
       "npm run sync-core:build && npm run sync-providers:build && npm run shared-schema:build && npm run plugin-api:build",
-      "node_modules/.bin/ng build --configuration productionWeb --source-map=false --base-href /",
+      "node .holm-build/angular.mjs",
       "node .holm-build/wrap.mjs"
     ]
   },
   "copy": [
-    { "from": "dist/browser", "to": "web" },
-    { "from": "dist/3rdpartylicenses.txt", "to": "THIRD-PARTY-LICENSES.txt" },
-    { "from": "src/app/ui/mentions/LICENSE", "to": "MENTIONS-LICENSE.txt" }
+    {
+      "from": "dist/browser",
+      "to": "web"
+    },
+    {
+      "from": "dist/3rdpartylicenses.txt",
+      "to": "THIRD-PARTY-LICENSES.txt"
+    },
+    {
+      "from": "src/app/ui/mentions/LICENSE",
+      "to": "MENTIONS-LICENSE.txt"
+    }
   ]
 }

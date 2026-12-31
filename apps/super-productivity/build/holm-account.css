@@ -1,3 +1,7 @@
+.no-tasks-illu-wrapper:has(.holm-classic-today-art) { position: relative; }
+.holm-classic-today-art { width: 500px; max-width: 100%; margin-inline: auto; border-radius: 8px; }
+.holm-classic-today-label { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); margin: 0; }
+
 .holm-account-control {
   flex: none;
   margin-inline: .25rem;

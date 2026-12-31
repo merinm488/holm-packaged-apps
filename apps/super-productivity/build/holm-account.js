@@ -16,7 +16,7 @@ dialog.innerHTML = `
   </form>
   <p data-name></p>
   <p data-guest-storage-note hidden>Tasks stay in this browser profile, even after you sign out. People using the same
-    profile can see the same tasks. There is no automatic sync.</p>
+    profile can see the same tasks. Sign in to set up optional encrypted sync.</p>
   <section aria-label="Private backup on Holm" hidden>
     <h3>Private backup on Holm</h3>
     <p>Export a JSON backup from <strong>Settings → Sync &amp; Backup → Import/Export</strong>,

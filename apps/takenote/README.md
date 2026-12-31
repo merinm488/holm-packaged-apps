@@ -15,28 +15,21 @@
 
 ## Install on Holm
 
-With a Holm node running and configured as the `local` peer, install the verified `0.7.2-holm.1` build:
+With a Holm node running and configured as the `local` peer, install the verified `0.7.2-holm.2` build:
 
 ```sh
 holm @local app install \
-  github.com/merinm488/holm-packaged-apps/takenote@takenote/v0.7.2-holm.1 \
+  github.com/merinm488/holm-packaged-apps/takenote@takenote/v0.7.2-holm.2 \
   --host takenote.holm.localhost
 ```
 
 Holm downloads the finished app from the Git tag; no build runs on the node. Open the local app URL reported by the installer. If you're using a different node, replace `@local` and the hostname with that node's peer name and an available hostname.
 
-A Holm sign-in provider must be configured for the app host. Omit `@takenote/v0.7.2-holm.1` to install the catalog version. Node operators control the storage and backups.
+A Holm sign-in provider must be configured for the app host. Omit `@takenote/v0.7.2-holm.2` to install the current catalog version. Node operators control the storage and backups.
 
 ## Connect an AI assistant
 
-The TakeNote source build (`0.7.2-holm.2`) adds MCP. Try it on the [live demo](https://mer-takenote.fazt.sh/) at `https://mer-takenote.fazt.sh/_holm/mcp`. The `0.7.2-holm.1` catalog release above does not include MCP.
-
-To host it yourself, build it from source and deploy it to a Holm node that supports app MCP (tested on 0.336.0):
-
-```sh
-node scripts/build.mjs takenote
-holm @your-peer app deploy dist/takenote --spec-v1 --host notes.example.com
-```
+TakeNote `0.7.2-holm.2` and later support MCP on a Holm node that supports app MCP (tested on 0.336.0). Try it on the [live demo](https://mer-takenote.fazt.sh/) or install the tagged package above to host it yourself.
 
 Add `https://mer-takenote.fazt.sh/_holm/mcp` as a **remote MCP server** using **Streamable HTTP** and **OAuth**. For your own deployment, substitute your app’s hostname. If your client uses an `mcpServers` JSON configuration, a typical entry looks like this:
 

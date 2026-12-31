@@ -1,0 +1,23 @@
+@font-face { font-family: Hack; src: url('/static/fonts/hack.woff2') format('woff2'); font-display: swap }
+@font-face { font-family: 'Fira Code'; src: url('/static/fonts/fira-code.woff2') format('woff2'); font-display: swap }
+.holm-account { position: relative; z-index: 5 }
+/* Links and summaries use the same typography and dimensions as Carbon's native button. */
+.holm-account-button { position: relative; width: max-content; max-width: 218px; min-height: 40px; font-family: Arial, sans-serif; line-height: normal; list-style: none }
+.holm-account-button::-webkit-details-marker { display: none }
+.holm-account-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.holm-avatar { flex: none; width: 20px; height: 20px; margin-right: 16px; object-fit: cover; border-radius: 50% }
+.holm-initial { background: #57b5f9; color: #151718; text-align: center; font: bold 13px/20px monospace }
+.holm-account-menu { position: absolute; right: 0; background: #151718; border: 1px solid #57b5f9; border-radius: .3rem; min-width: 10rem; overflow: hidden }
+.holm-account-menu a, .holm-account-menu button, .holm-copy-items button { display: block; padding: .6rem .8rem; width: 100%; border: 0; text-align: left; font: inherit; color: #fff; background: transparent; text-decoration: none; cursor: pointer }
+.holm-account-menu a:hover, .holm-account-menu button:hover, .holm-copy-items button:hover { background: #30353a }
+.holm-copy { position: relative }
+.holm-copy-items small { display: block; padding: .5rem }
+.holm-error { color: #ff8581 }
+.holm-library { min-width: min(32rem, 85vw); padding: 1.25rem; border: 1px solid #535d67; border-radius: .5rem }
+.holm-library h1, .holm-library li { margin: .6rem 0 }
+.holm-pagination { display: flex; gap: .5rem }
+.holm-library button, .holm-image button { padding: .35rem .6rem; background: #151718; color: #fff; border: 1px solid #687785; border-radius: .25rem; cursor: pointer }
+.holm-library button:disabled { opacity: .45; cursor: default }
+.holm-image { padding: .5rem }
+.holm-image label { display: grid; gap: .5rem; margin-bottom: .5rem }
+.holm-footer { text-align: center; padding: 1.5rem 0 }

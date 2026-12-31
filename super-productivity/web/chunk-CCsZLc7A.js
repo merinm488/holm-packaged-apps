@@ -1,0 +1,1 @@
+import{vg as E}from"./main-IW27QEVO.js";var e=class extends E{async requestReview(){}};export{e as StoreReviewWeb};

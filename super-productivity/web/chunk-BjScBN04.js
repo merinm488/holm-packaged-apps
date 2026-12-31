@@ -1,0 +1,1 @@
+import{_g as D}from"./main-IW27QEVO.js";var t=D(`Browser`,{web:()=>import(`./chunk-CdbTuqL2.js`).then(e=>new e.BrowserWeb)});export{t as Browser};

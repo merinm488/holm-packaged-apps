@@ -1,0 +1,24 @@
+{
+  "name": "super-productivity",
+  "title": "Super Productivity",
+  "description": "Plan your day, manage tasks, and track time in your browser.",
+  "version": "21.0.0-holm.1",
+  "themeColor": "#0b77d2",
+  "web": {
+    "spa": true,
+    "inject": {
+      "head": false,
+      "analytics": false
+    },
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Referrer-Policy": "no-referrer",
+          "Content-Security-Policy": "default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      }
+    ]
+  },
+  "connectedAgents": false
+}

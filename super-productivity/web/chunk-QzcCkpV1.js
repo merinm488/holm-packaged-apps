@@ -1,0 +1,1 @@
+import{vg as E}from"./main-IW27QEVO.js";var t=class extends E{beforeExit(i){throw this.unimplemented(`Not implemented on web.`)}finish(i){throw this.unimplemented(`Not implemented on web.`)}};export{t as BackgroundTaskWeb};

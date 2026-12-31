@@ -1,0 +1,1 @@
+import{tg as D}from"./main-YKAYDO2C.js";var t=D(`Browser`,{web:()=>import(`./chunk-CJBFei3K.js`).then(e=>new e.BrowserWeb)});export{t as Browser};

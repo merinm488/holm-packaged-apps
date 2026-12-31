@@ -1,0 +1,1 @@
+import{ng as E}from"./main-YKAYDO2C.js";var t=class extends E{beforeExit(i){throw this.unimplemented(`Not implemented on web.`)}finish(i){throw this.unimplemented(`Not implemented on web.`)}};export{t as BackgroundTaskWeb};

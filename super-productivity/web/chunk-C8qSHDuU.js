@@ -1,0 +1,1 @@
+import{gh as pQ}from"./main-YKAYDO2C.js";var m=t=>pQ(t);export{m as t};

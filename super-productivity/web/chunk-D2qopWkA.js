@@ -1,0 +1,1 @@
+import{ng as E}from"./main-YKAYDO2C.js";var e=class extends E{async requestReview(){}};export{e as StoreReviewWeb};

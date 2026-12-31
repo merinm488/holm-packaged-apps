@@ -17,7 +17,7 @@ There is no automatic backup, cross-device sync, merge, or shared workspace. The
 For a running local Holm node that uses `holm.localhost`, run this from the machine hosting the node:
 
 ```sh
-holm app install github.com/merinm488/holm-packaged-apps/super-productivity \
+holm @local app install github.com/merinm488/holm-packaged-apps/super-productivity \
   --host super-productivity.holm.localhost
 ```
 

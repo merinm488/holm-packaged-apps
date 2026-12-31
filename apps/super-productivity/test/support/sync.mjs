@@ -53,7 +53,7 @@ export async function chooseHolm(page, { advanced = false } = {}) {
   await sync(page);
   await page.getByRole('button', { name: /Use WebDAV, Dropbox or a folder/i }).click();
   await page.locator('formly-field-mat-select mat-select').first().click();
-  await page.getByRole('option', { name: /Holm \(experimental/i }).click();
+  await page.getByRole('option', { name: 'Holm', exact: true }).click();
   if (advanced) {
     await page.getByText('Advanced Config', { exact: true }).first().click();
     ok(!(await page.getByRole('checkbox', { name: /Surgical sync/i }).isVisible()), 'Holm does not offer split-file sync');

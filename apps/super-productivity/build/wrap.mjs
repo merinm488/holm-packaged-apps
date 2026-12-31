@@ -7,7 +7,11 @@ const web = 'dist/browser';
 const path = web + '/index.html';
 const html = readFileSync(path, 'utf8');
 if (html.split('</head>').length !== 2) throw new Error('Cannot locate the web build head');
-writeFileSync(path, html.replace('</head>', '<link rel="stylesheet" href="/holm-account.css"><script type="module" src="/holm-account.js"></script></head>'));
+// Holm's sign-in pages opt in to same-origin view transitions. Put the opt-in
+// in the document itself, before deferred app styles, for the login return.
+writeFileSync(path, html
+  .replace('<head>', '<head><style>@view-transition { navigation: auto; }</style>')
+  .replace('</head>', '<link rel="stylesheet" href="/holm-account.css"><script type="module" src="/holm-account.js"></script></head>'));
 for (const file of ['holm-account.js', 'holm-account.css']) copyFileSync('.holm-build/' + file, web + '/' + file);
 // Drop development fixtures and an optional photo without a packaged license.
 for (const name of ['create-test-plugin-zip.js', 'example-plugin-exec-action.js', 'test-plugin.zip', 'bg']) {

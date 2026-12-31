@@ -59,6 +59,7 @@ import { of } from 'rxjs';
 import { fadeAnimation } from '../../ui/animations/fade.ani';
 import { T } from '../../t.const';
 import { IS_HOLM_WEB_BUILD } from '../../op-log/sync-providers/holm/holm-build.const';
+import { resumeHolmSync } from '../../op-log/sync-providers/holm/login';
 import { INBOX_PROJECT } from '../project/project.const';
 import { workViewProjectChangeAnimation } from '../../ui/animations/work-view-project-change.ani';
 import { WorkContextService } from '../work-context/work-context.service';
@@ -739,6 +740,7 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (IS_HOLM_WEB_BUILD) void resumeHolmSync(this._matDialog);
     // preload
     // Follow-up: check
     // this._subs.add(this.workContextService.backlogTasks$.subscribe());

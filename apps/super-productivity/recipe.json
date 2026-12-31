@@ -31,6 +31,7 @@
       "build/holm-sync/holm.ts": "src/app/op-log/sync-providers/holm/holm.ts",
       "build/holm-sync/transport.ts": "src/app/op-log/sync-providers/holm/transport.ts",
       "build/holm-sync/text.ts": "src/app/op-log/sync-providers/holm/text.ts",
+      "build/holm-sync/login.ts": "src/app/op-log/sync-providers/holm/login.ts",
       "build/holm-sync/atomic-snapshot-capable.ts": "src/app/op-log/sync-providers/file-based/atomic-snapshot-capable.ts",
       "build/aliases/features/config/form-cfgs/sync-form.const.ts": "src/app/features/config/form-cfgs/holm-alias.sync-form.const.ts",
       "build/aliases/features/work-view/work-view.component.html": "src/app/features/work-view/holm-alias.work-view.component.html",

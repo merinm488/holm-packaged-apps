@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
+  MAT_DIALOG_DATA,
   MatDialog,
   MatDialogActions,
   MatDialogContent,
@@ -451,6 +452,7 @@ export class DialogSyncCfgComponent implements AfterViewInit {
   };
 
   private _matDialogRef = inject<MatDialogRef<DialogSyncCfgComponent>>(MatDialogRef);
+  private _resumeHolm = inject<{ holmResume?: boolean } | null>(MAT_DIALOG_DATA, { optional: true })?.holmResume === true;
   private _initialProviderId: SyncProviderId | null = null;
   private _providerConfigLoad: Promise<void> = Promise.resolve();
   private _providerConfigLoadId = 0;
@@ -501,7 +503,7 @@ export class DialogSyncCfgComponent implements AfterViewInit {
     // Setup provider change listener after the form is initialized by Formly
     // Using setTimeout to ensure the form control exists
     setTimeout(() => {
-      const syncProviderControl = this.form.get('syncProvider');
+      const syncProviderControl = this.form.get('syncProvider') as AbstractControl<SyncProviderId | null> | null;
       if (!syncProviderControl) {
         SyncLog.warn('syncProvider form control not found');
         return;
@@ -523,6 +525,9 @@ export class DialogSyncCfgComponent implements AfterViewInit {
 
           this._providerConfigLoad = this._loadProviderConfig(providerId);
         });
+      if (this._resumeHolm && syncProviderControl.value !== SyncProviderId.Holm) {
+        syncProviderControl.setValue(SyncProviderId.Holm);
+      }
     }, 0);
   }
 

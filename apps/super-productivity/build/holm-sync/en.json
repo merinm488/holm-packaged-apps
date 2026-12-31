@@ -1,6 +1,5 @@
 {
   "sync": {
-    "L_PROVIDER": "Holm (experimental, browser only)",
     "INFO_TEXT": "Sign in to this Holm app to set up sync. A password encrypts your data before upload. If another device has different unsynced work, first sync can stop and offer a local backup. Sync is experimental and supported only in the browser.",
     "BTN_SIGN_IN": "Sign in to Holm",
     "SIGN_IN_REQUIRED": "Sign in to the Holm app with the account you want to sync, then try again.",

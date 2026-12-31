@@ -1,5 +1,6 @@
 // MIT: adapted from the pinned Super Productivity release. See packaged LICENSE.
 import { HOLM_SYNC_TEXT } from '../../../op-log/sync-providers/holm/text';
+import { signInForHolmSync } from '../../../op-log/sync-providers/holm/login';
 /* eslint-disable @typescript-eslint/naming-convention */
 import { T } from '../../../t.const';
 import { ConfigFormSection, SyncConfig } from '../global-config.model';
@@ -204,7 +205,7 @@ export const SYNC_FORM: ConfigFormSection<SyncConfig> = {
         options: [
           { label: 'SuperSync (Beta)', value: SyncProviderId.SuperSync },
           ...(IS_HOLM_WEB_BUILD && !IS_ELECTRON && !IS_NATIVE_PLATFORM
-            ? [{ label: HOLM_SYNC_TEXT.L_PROVIDER, value: SyncProviderId.Holm }]
+            ? [{ label: 'Holm', value: SyncProviderId.Holm }]
             : []),
           { label: SyncProviderId.Dropbox, value: SyncProviderId.Dropbox },
           { label: 'Nextcloud', value: SyncProviderId.Nextcloud },
@@ -321,7 +322,7 @@ export const SYNC_FORM: ConfigFormSection<SyncConfig> = {
           templateOptions: {
             text: HOLM_SYNC_TEXT.BTN_SIGN_IN,
             btnStyle: 'stroked',
-            onClick: () => window.location.assign('/auth/login?redirect=/'),
+            onClick: signInForHolmSync,
           },
         },
       ],

@@ -38,7 +38,29 @@ node scripts/build.mjs takenote
 holm @your-peer app deploy dist/takenote --spec-v1 --host notes.example.com
 ```
 
-In an MCP client such as Claude or ChatGPT, add `https://mer-takenote.fazt.sh/_holm/mcp` as a remote connector, or substitute your own app’s hostname. For Pi, run:
+Add `https://mer-takenote.fazt.sh/_holm/mcp` as a **remote MCP server** using **Streamable HTTP** and **OAuth**. For your own deployment, substitute your app’s hostname. If your client uses an `mcpServers` JSON configuration, a typical entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "takenote-live": {
+      "url": "https://mer-takenote.fazt.sh/_holm/mcp"
+    }
+  }
+}
+```
+
+Configuration formats vary by client. If yours asks for a transport, select **HTTP (Streamable HTTP)**, not SSE or stdio. Then use the client’s sign-in flow to authenticate with Holm and approve the access you want. No API key is needed. You can manage or revoke access in [TakeNote’s AI connections](https://mer-takenote.fazt.sh/_holm/connect/connections).
+
+**CLI examples**
+
+For Claude Code, add the server, then run `/mcp` in a session to sign in:
+
+```sh
+claude mcp add --transport http takenote-live https://mer-takenote.fazt.sh/_holm/mcp
+```
+
+For Pi:
 
 ```sh
 pi mcp add takenote-live \
@@ -47,7 +69,7 @@ pi mcp add takenote-live \
 pi mcp login takenote-live
 ```
 
-If Pi is already open, run `/reload`, then use `/mcp` to check the connection. Sign in to Holm and approve the access you want. You can manage or revoke access in [TakeNote’s AI connections](https://mer-takenote.fazt.sh/_holm/connect/connections).
+If Pi is already open, run `/reload`, then use `/mcp` to check the connection.
 
 | Access | Tools |
 | --- | --- |

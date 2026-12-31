@@ -2,7 +2,7 @@
 
 [Try the live demo](https://mer-carbon.fazt.sh/).
 
-Turn source code into styled PNG and SVG images. This independent package builds the browser editor from [Carbon 4.9.10](https://github.com/carbon-app/carbon/tree/4.9.10) (MIT) without editing upstream source. The build includes upstream's `LICENSE` and notices for bundled browser dependencies and fonts.
+Turn source code into styled PNG and SVG images. This independent package builds the browser editor from [Carbon 4.9.10](https://github.com/carbon-app/carbon/tree/4.9.10) (MIT) without editing upstream source. The prebuilt release includes upstream’s `LICENSE` and notices for bundled browser dependencies and fonts; the deployed app serves notices at `/licenses.txt`.
 
 ## What works
 

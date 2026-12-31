@@ -24,3 +24,20 @@ holm @local app install \
 ```
 
 Holm downloads the finished app without rebuilding it. Open the URL reported by the installer. For a different node, replace `@local` and the hostname with that node's peer name and an available hostname. Omit `@jspaint/v1.1.0-holm.1` to use the version listed in the package index.
+
+Sign-in requires a Holm sign-in provider configured for the app host. The node operator controls the stored PNGs and backups; the drawing library is not end-to-end encrypted.
+
+## Build and test
+
+From the repository root with Node 22 or newer, Git, and the Holm CLI:
+
+```sh
+node scripts/check.mjs jspaint
+node scripts/build.mjs jspaint
+holm app validate dist/jspaint --spec-v1
+holm license show
+# After reviewing the license:
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs jspaint
+```
+
+See [the packaging guide](../../docs/packaging.md) for disposable-node setup.

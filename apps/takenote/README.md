@@ -24,3 +24,20 @@ holm @local app install \
 ```
 
 Holm downloads the finished app from the Git tag; no build runs on the node. Open the local app URL reported by the installer. If you're using a different node, replace `@local` and the hostname with that node's peer name and an available hostname.
+
+A Holm sign-in provider must be configured for the app host. Omit `@takenote/v0.7.2-holm.1` to install the catalog version. Node operators control the storage and backups.
+
+## Build and test
+
+From the repository root with Node 22 or newer, Git, and the Holm CLI:
+
+```sh
+node scripts/check.mjs takenote
+node scripts/build.mjs takenote
+holm app validate dist/takenote --spec-v1
+holm license show
+# After reviewing the license:
+HOLM_ACCEPT_TEST_LICENSE=1 node scripts/try.mjs takenote
+```
+
+See [the packaging guide](../../docs/packaging.md) for disposable-node setup.

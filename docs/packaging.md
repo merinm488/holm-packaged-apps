@@ -25,7 +25,7 @@ node scripts/new.mjs "<name>" "<owner>/<repo>"
   - `overlay/` — Holm configuration and any runtime code or assets.
   - `test/` — browser checks for the app's main workflows.
   - `listing/` — description, store icon, and screenshots with sample data.
-  - `README.md` — what works, what differs, and who can see stored data.
+  - `README.md` — what works, what differs, who can see stored data, any sign-in or size limits, and install/build/test instructions.
 - Use `--fetch` to inspect upstream in `work/<name>/`. Use build settings, aliases, wrappers, or changes to the build output instead of editing upstream source.
 - Deploy the result in `dist/<name>/`.
 
@@ -58,7 +58,7 @@ node scripts/release.mjs "<name>"
 
 This creates a local `<name>/v<version>` tag containing the built app and updates `index.json` with its version and checksum. It does not push anything. Keep fetched source and built files off source branches. Commit the catalog update, add no-build install instructions to the app README, and link the package from the main README table. After approval, publish the tag and merge the source and catalog changes into `main`. Do not move a published version tag; make a new package revision instead.
 
-Test installation from the published tag on a disposable node. Once the catalog entry is on `main`, Holm can also install the app without an explicit tag:
+Test installation from the published tag on a disposable node. Check that its version and checksum match `index.json` and that the README matches the released behavior. Once the catalog entry is on `main`, verify installation without an explicit tag as well:
 
 ```sh
 holm @my-node app install "github.com/merinm488/holm-packaged-apps/<name>" --host app.example.com

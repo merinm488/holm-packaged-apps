@@ -1,6 +1,6 @@
 {
   "app": "puck",
-  "version": "0.24.2-holm.1",
+  "version": "0.24.2-holm.2",
   "title": "Puck",
   "description": "Build and publish web pages with a visual drag-and-drop editor.",
   "themeColor": "#4338ca",

@@ -2,8 +2,8 @@
   "subtitle": "Visual page builder",
   "category": "Design",
   "description": "Build and publish web pages with a drag-and-drop editor. Start with example pages or compose your own from headings, layouts, and other blocks. Save a draft on your Holm node before making it public.",
-  "access": "Anyone with the address can view published pages and try the editor. Only signed-in Holm app administrators can open saved drafts or publish changes.",
-  "whatsNew": "First Holm package: sign in, save private drafts, and publish pages without a hosted backend.",
+  "access": "Anyone with the address can view published pages and try the editor. Drafts are shared among signed-in Holm app administrators. Other visitors cannot open saved drafts or publish changes.",
+  "whatsNew": "Includes notices for bundled dependencies alongside the Inter font notice. Editing and publishing are unchanged.",
   "screenshots": [
     {
       "file": "editor.png",

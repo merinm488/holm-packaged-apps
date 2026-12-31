@@ -8,7 +8,7 @@ An independent package of [OmniTools v0.7.0](https://github.com/iib0011/omni-too
 
 - Use available tools without an account, including text and list transformations, JSON and CSV tools, QR generation, image editing, and several PDF utilities. Monaco and the PDF form worker are served locally.
 - The Holm account button offers **Sign in** or **Sign out** and shows the signed-in member's Holm avatar. Sign-in requires a provider configured for the app host. The app does not contact a provider until you choose to sign in.
-- Favorites sync across devices signed in to the same account on the same OmniTools site. Signing in does not import browser-local favorites; signing out restores them. Other members cannot read your favorites through the app. The node operator controls the node and its backups. Tool inputs, files, and results stay in the browser; theme and language are not synced.
+- Favorites sync across devices signed in to the same account on the same OmniTools site. Signing in does not import browser-local favorites; signing out restores them. An account can save up to 512 favorites. Other members cannot read them through the app. The node operator controls the node and its backups. Tool inputs, files, and results stay in the browser; theme and language are not synced.
 
 ## What differs or doesn't work
 

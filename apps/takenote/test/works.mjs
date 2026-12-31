@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { at, visitor, people, until, ok, finish } from '../../../scripts/browser.mjs'
 
 const app = 'takenote'
@@ -33,7 +34,7 @@ const b = await visitor(app, ben.session)
 const secondTab = await visitor(app, asha.session)
 const editor = (page) => page.locator('.CodeMirror')
 const workspace = async (page) => (await page.request.get(at(app, '/api/sync'))).json()
-const title = 'Trail plan for Saturday'
+const title = 'Trail plan for Saturday ' + randomUUID().slice(0, 8)
 const body = 'Meet at the visitor center.'
 const note = '# ' + title + '\n\n' + body + '\n\n![Sample image](https://example.com/never-load.png)'
 
@@ -58,9 +59,10 @@ ok(!(await workspace(b)).notes.some(({ text }) => text === note), 'a different m
 ok(!(await b.getByText(title, { exact: true }).isVisible()), 'the other member has a separate editor workspace')
 
 await a.getByTestId('sidebar-action-create-new-note').click()
+const newerNote = 'A newer note from the first tab ' + randomUUID().slice(0, 8)
 await editor(a).click()
-await a.keyboard.insertText('A newer note from the first tab')
-await until(async () => (await workspace(a)).notes.some(({ text }) => text === 'A newer note from the first tab'), 'first tab saves a newer revision')
+await a.keyboard.insertText(newerNote)
+await until(async () => (await workspace(a)).notes.some(({ text }) => text === newerNote), 'first tab saves a newer revision')
 await editor(secondTab).click()
 await secondTab.keyboard.press('End')
 await secondTab.keyboard.insertText(' A change in the older tab.')

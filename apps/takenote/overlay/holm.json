@@ -1,4 +1,5 @@
 {
+  "surfaces": { "web": { "renderer": "off" } },
   "web": {
     "spa": true,
     "inject": {

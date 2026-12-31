@@ -1,6 +1,6 @@
 {
   "app": "takenote",
-  "version": "0.7.2-holm.1",
+  "version": "0.7.2-holm.2",
   "title": "TakeNote",
   "description": "Write, organize, and preview plain-text and Markdown notes.",
   "themeColor": "#5183f5",
@@ -12,7 +12,7 @@
     "commit": "8512c1c980b83c593d4e0d9ef2ca63bb9e757447",
     "license": "MIT"
   },
-  "changes": "Replaces GitHub sign-in and repository sync with Holm sign-in and private note storage. Disables image loading in Markdown previews.",
+  "changes": "Replaces GitHub sign-in and repository sync with Holm sign-in and private note storage. Disables image loading in Markdown previews. Adds consented MCP tools for notes, categories, the scratchpad, and Trash.",
   "build": {
     "node": "22",
     "add": {

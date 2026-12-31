@@ -1,10 +1,14 @@
 import {
-  validateWorkspace,
   ValidationError,
-  initialWorkspace,
   etag,
   MAX_WORKSPACE_BYTES,
 } from './workspace.js'
+import { readWorkspace, commitWorkspace } from './storage.js'
+
+export {
+  listNotes, getNote, getScratchpad, createNote, updateNote, trashNote, restoreNote,
+  deleteNote, emptyTrash, listCategories, createCategory, renameCategory, deleteCategory,
+} from './operations.js'
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -17,20 +21,6 @@ const json = (body, status = 200, headers = {}) =>
     },
   })
 const error = (status, code, message) => json({ code, message }, status)
-const collection = 'workspace'
-const key = { key: 'default' }
-const savedTimestamp = (row) => {
-  if (typeof row.savedAt === 'string' && Number.isFinite(Date.parse(row.savedAt)))
-    return row.savedAt
-  const date = new Date(row._updatedAt)
-  return typeof row._updatedAt === 'number' && Number.isFinite(date.getTime())
-    ? date.toISOString()
-    : null
-}
-const publicWorkspace = (row) => {
-  if (!row) return { ...initialWorkspace(), savedAt: null }
-  return { notes: row.notes, categories: row.categories, revision: row.revision, savedAt: savedTimestamp(row) }
-}
 
 export default {
   async fetch(request, env) {
@@ -55,7 +45,7 @@ export default {
       })
     const ds = env.holm.app.member.ds
     if (request.method === 'GET') {
-      const workspace = publicWorkspace(ds.findOne(collection, key))
+      const workspace = readWorkspace(ds)
       return json({ ...workspace, memberId: member.id }, 200, { ETag: etag(workspace.revision) })
     }
     if (
@@ -94,30 +84,14 @@ export default {
     } catch {
       return error(400, 'INVALID_JSON', 'Invalid JSON.')
     }
-    let workspace
+    let result
     try {
-      workspace = validateWorkspace(input)
+      result = commitWorkspace(ds, Number(match[1]), () => ({ workspace: input }))
     } catch (failure) {
       if (failure instanceof ValidationError)
         return error(422, 'INVALID_WORKSPACE', failure.message)
       throw failure
     }
-    // All reads/comparison/writes happen in one synchronous member-scoped transaction.
-    const result = ds.transaction((tx) => {
-      const current = tx.findOne(collection, key)
-      const revision = current ? current.revision : 0
-      if (revision !== Number(match[1])) return { conflict: true }
-      const record = {
-        key: 'default',
-        schemaVersion: 1,
-        revision: revision + 1,
-        savedAt: new Date().toISOString(),
-        ...workspace,
-      }
-      if (current) tx.update(collection, { id: current.id }, { $set: record })
-      else tx.insert(collection, record)
-      return { revision: record.revision, savedAt: record.savedAt }
-    })
     if (result.conflict)
       return error(
         409,

@@ -27,6 +27,28 @@ Holm downloads the finished app from the Git tag; no build runs on the node. Ope
 
 A Holm sign-in provider must be configured for the app host. Omit `@takenote/v0.7.2-holm.1` to install the catalog version. Node operators control the storage and backups.
 
+## Connect an AI assistant
+
+The TakeNote source build (`0.7.2-holm.2`) adds MCP. Try it on the [live demo](https://mer-takenote.fazt.sh/) at `https://mer-takenote.fazt.sh/_holm/mcp`. The `0.7.2-holm.1` catalog release above does not include MCP.
+
+To host it yourself, build it from source and deploy it to a Holm node that supports app MCP (tested on 0.336.0):
+
+```sh
+node scripts/build.mjs takenote
+holm @your-peer app deploy dist/takenote --spec-v1 --host notes.example.com
+```
+
+In an MCP client such as Claude or ChatGPT, add `https://notes.example.com/_holm/mcp` as a remote connector, using your deployed app’s hostname. Sign in to Holm and approve the access you want. Use a client that supports Holm’s OAuth flow, and a URL your client can reach. Manage or revoke access at `https://notes.example.com/_holm/connect/connections`.
+
+| Access | Tools |
+| --- | --- |
+| **See your data** | `notes_list` (search, filter, and paginate), `notes_get` (full Markdown or text), `scratchpad_get`, `categories_list` |
+| **Make changes** | `notes_create`, `notes_update` (replace or append text, categorize/uncategorize, set favorites, edit the scratchpad), `notes_trash`, `notes_restore`, `categories_create`, `categories_rename` |
+| **Risky actions** | `notes_delete` (only from Trash), `trash_empty`, `categories_delete` (keeps the notes, uncategorized) |
+
+
+Every write needs the latest `expectedRevision` returned by a tool and a fresh `idempotency_key` (reuse it only to retry the same call). If TakeNote returns `REVISION_CONFLICT`, read the current workspace before trying again. Agent writes use the same revision as browser autosave: reload an older editor tab before continuing, and export any unsaved work first. MCP does not change browser preferences or add sharing.
+
 ## Build and test
 
 From the repository root with Node 22 or newer, Git, and the Holm CLI:

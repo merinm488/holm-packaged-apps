@@ -1,0 +1,12 @@
+{
+  "subtitle": "Turn structured data into interactive graphs",
+  "category": "Developer tools",
+  "description": "Paste or import JSON, YAML, CSV, or XML to explore it as a graph or a tree. Format, convert, query, or export your data right in the browser. Sign in to save named documents to your private Holm library and autosave later edits.",
+  "access": "Anyone with the app address can use the local editor. Saving needs Holm sign-in. Only the signed-in account that saved a document can open it.",
+  "screenshots": [
+    {
+      "file": "editor.png",
+      "alt": "A sample release plan displayed as JSON and an interactive graph in JSON Crack"
+    }
+  ]
+}

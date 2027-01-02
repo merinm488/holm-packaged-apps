@@ -1,0 +1,62 @@
+{
+  "app": "jsoncrack",
+  "version": "5.0.0-holm.1",
+  "title": "JSON Crack",
+  "description": "Explore JSON, YAML, CSV, and XML as interactive graphs and save documents to your Holm workspace.",
+  "themeColor": "#17171b",
+  "upstream": {
+    "name": "JSON Crack",
+    "maker": "Aykut Saraç",
+    "repo": "https://github.com/AykutSarac/jsoncrack.com",
+    "tag": "v5.0.0",
+    "commit": "e99288b4eff060dcd53428f2a3a5c2f28eecffa6",
+    "license": "Apache-2.0"
+  },
+  "changes": "Self-hosts editor assets, removes automatic third-party requests, and adds a Holm account menu, File → Save to Holm, a private saved-document library, and autosave.",
+  "build": {
+    "node": "24",
+    "env": {
+      "NEXT_TELEMETRY_DISABLED": "1",
+      "NEXT_PUBLIC_DISABLE_EXTERNAL_MODE": "true",
+      "NEXT_PUBLIC_GA_MEASUREMENT_ID": ""
+    },
+    "add": {
+      "build/package.mjs": ".holm-package.mjs",
+      "build/editor.jsx": ".holm-editor.jsx",
+      "build/editor.css": ".holm-editor.css",
+      "build/no-analytics.js": ".holm-no-analytics.js",
+      "build/next.config.cjs": ".holm-next.config.cjs",
+      "build/toolbar.jsx": ".holm-toolbar.jsx",
+      "build/file-menu.jsx": ".holm-file-menu.jsx",
+      "build/ui.js": ".holm-ui.js"
+    },
+    "run": [
+      "npx --yes --package=node@24 --package=pnpm@10.20.0 -c 'pnpm install --frozen-lockfile --ignore-scripts --filter www... && pnpm --filter jsoncrack-react build && node .holm-package.mjs'"
+    ]
+  },
+  "copy": [
+    {
+      "from": ".holm-www/out",
+      "to": "web",
+      "skip": [
+        "robots.txt",
+        "CNAME",
+        ".nojekyll",
+        "sitemap.xml",
+        "sitemap-0.xml"
+      ]
+    },
+    {
+      "from": ".holm-www/notices",
+      "to": "notices",
+      "skip": []
+    }
+  ],
+  "forbid": [
+    "cdnjs.cloudflare.com/ajax/libs/monaco-editor",
+    "codepen.io/AykutSarac/embed",
+    "todiagram.com/logo.svg",
+    "googletagmanager.com",
+    "cdn.jsdelivr.net/npm/monaco-editor"
+  ]
+}

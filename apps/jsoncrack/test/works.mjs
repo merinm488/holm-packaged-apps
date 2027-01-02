@@ -47,6 +47,8 @@ await until(async () => (await fileItems(anonymous).allTextContents()).join(',')
 await anonymous.keyboard.press('Escape');
 await edit(anonymous, '{"anonymous":"Local Preview"}');
 await until(() => graphHas(anonymous, 'Local Preview'), 'local Monaco edits render an interactive graph while signed out');
+await anonymous.locator('.mantine-ThemeIcon-root[style*="bottom: 10px"]').hover();
+await until(() => anonymous.getByRole('tooltip').filter({ hasText: 'Saved documents and autosaved edits are stored on your Holm node.' }).isVisible(), 'the graph tooltip explains Holm storage instead of implying all data stays local');
 ok((await api(anonymous, '/documents')).status() === 401, 'signed-out browser cannot read the library');
 
 await openEditor(owner);

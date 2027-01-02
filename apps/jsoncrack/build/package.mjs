@@ -37,12 +37,13 @@ mkdirSync(notices);
 cpSync(join(monaco, 'min/vs'), join(out, 'monaco/vs'), { recursive: true, filter: p => !p.endsWith('.map') });
 for (const name of ['LICENSE', 'ThirdPartyNotices.txt']) cpSync(join(monaco, name), join(notices, 'monaco-' + name));
 
-// Repoint the built app to local resources, never edit upstream source. Fail if
-// a pinned replacement disappears, and let the recipe reject leftover URLs.
+// Localize resources and update the privacy notice in the build output only.
+// Fail if a pinned replacement disappears, and let the recipe reject leftovers.
 const swaps = new Map([
   ['https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs', '/monaco/vs'],
   ['https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs', '/monaco/vs'],
   ['https://todiagram.com/logo.svg', '/assets/todiagram_logo.png'],
+  ['Your data is processed locally on your device.', 'Editing and graphing happen in your browser. Saved documents and autosaved edits are stored on your Holm node.'],
   ...['KKBpWVR', 'rNrVyWP', 'QWBbpqx'].map(id => [
     'https://codepen.io/AykutSarac/embed/' + id + '?default-tab=html%2Cresult', '/external-demo.html',
   ]),
@@ -59,7 +60,7 @@ for (const rel of readdirSync(out, { recursive: true })) {
   }
   if (after !== before) writeFileSync(file, after);
 }
-for (const url of swaps.keys()) {
-  if (!url.includes('cdn.jsdelivr.net') && !found.has(url)) throw new Error('Missing expected build-output URL: ' + url);
+for (const value of swaps.keys()) {
+  if (!value.includes('cdn.jsdelivr.net') && !found.has(value)) throw new Error('Missing expected build-output text: ' + value);
 }
 writeFileSync(join(out, 'external-demo.html'), '<!doctype html><meta charset="utf-8"><title>External demo</title><p>External demos are not loaded in this Holm package. <a href="https://jsoncrack.com/docs" target="_blank" rel="noopener noreferrer">See the upstream examples</a>.</p>');

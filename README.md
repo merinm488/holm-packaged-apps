@@ -10,6 +10,7 @@ This repository follows the [official `holmhq/packaged-apps` guide](https://gith
 | [Wireflow](apps/wireflow/) | Browser-based flow editing with optional Holm sign-in and private diagram copies. | [Live demo](https://mer-wireflow.fazt.sh/) |
 | [SVG-Edit](apps/svgedit/) | Browser-based SVG editing with device-file actions and an optional private drawing library on Holm. | [Live demo](https://mer-svgedit.fazt.sh/) |
 | [GraphiQL](apps/graphiql/) | GraphQL editor with a browser-local demo and optional private Collections on Holm. | [Live demo](https://mer-graphiql.fazt.sh/) |
+| [JSON Crack](apps/jsoncrack/) | Browser-based JSON graphs with optional Holm sign-in, private saved documents, and autosave. | [Live demo](https://mer-jsoncrack.fazt.sh/editor) |
 | [OmniTools](apps/omni-tools/) | Browser-based utilities with optional Holm sign-in and private favorites sync. | [Live demo](https://mer-omni-tools.fazt.sh/) |
 | [Carbon](apps/carbon/) | Code-to-image editor with local PNG/SVG export, optional Holm sign-in, and private snippets. | [Live demo](https://mer-carbon.fazt.sh/) |
 | [Super Productivity](apps/super-productivity/) | Browser-local tasks, planning, and time tracking, with opt-in encrypted Holm sync and private manual backups. | [Live demo](https://mer-super-productivity.fazt.sh/) |
@@ -23,7 +24,7 @@ holm @local app install github.com/merinm488/holm-packaged-apps/super-productivi
   --host super-productivity.holm.localhost
 ```
 
-Replace the app name and hostname for another package. For a different node, replace `@local` and use a hostname available on that node. Holm installs the prebuilt version in [the catalog](index.json); the individual app READMEs show how to pin a release and explain what sign-in and storage do.
+Replace the app name and hostname for another package. For a different node, replace `@local` and use a hostname available on that node. Holm installs the prebuilt version in [the catalog](index.json) on the default branch. For an app not yet in that catalog, use the pinned install command in its README. The app READMEs also explain what sign-in and storage do.
 
 ## Build from source
 

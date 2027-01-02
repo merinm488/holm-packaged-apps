@@ -1,5 +1,7 @@
 # JSON Crack on Holm
 
+[Try the live editor](https://mer-jsoncrack.fazt.sh/editor).
+
 [JSON Crack](https://github.com/AykutSarac/jsoncrack.com/tree/v5.0.0) turns JSON, YAML, CSV, and XML into interactive graphs and trees. This package uses the upstream Apache-2.0 web app and adds a small Holm document library. It is not affiliated with JSON Crack or ToDiagram.
 
 ## Save and reopen documents
@@ -10,7 +12,20 @@
 
 Signing in by itself does not upload a draft. While a saved document is open, **File → New** returns to browser-only editing without changing that saved document. Saved documents are stored on your Holm node and are accessible only to the account that saved them. Each member can save up to 100 documents of up to 256 KiB each. There is no live collaboration or connection to ToDiagram.
 
-## Build, verify, or install locally
+The editor and graph run in your browser, and Holm serves the editor assets locally. External URL imports and remote schema requests are disabled; download the data yourself and import a local file instead. Browser graph limits still apply.
+
+## Install on Holm (no build required)
+
+Install the prebuilt **5.0.0-holm.1** release directly on your Holm node:
+
+```sh
+holm @my-node app install github.com/merinm488/holm-packaged-apps/jsoncrack@jsoncrack/v5.0.0-holm.1 \
+  --host jsoncrack.example.com
+```
+
+Replace `@my-node` with your Holm peer and `jsoncrack.example.com` with a hostname available on that node. Open the URL that Holm reports. No source checkout, Node.js, or build step is required for this install.
+
+## Build and verify from source
 
 From the `holm-packaged-apps` root, with Node 22 or newer, Git, Chrome/Chromium, and the Holm CLI:
 

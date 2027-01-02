@@ -16,14 +16,14 @@ The editor and graph run in your browser, and Holm serves the editor assets loca
 
 ## Install on Holm (no build required)
 
-Install the prebuilt **5.0.0-holm.1** release directly on your Holm node:
+With your Holm node running and configured as the `local` peer, install the prebuilt **5.0.0-holm.1** release:
 
 ```sh
-holm @my-node app install github.com/merinm488/holm-packaged-apps/jsoncrack@jsoncrack/v5.0.0-holm.1 \
-  --host jsoncrack.example.com
+holm @local app install github.com/merinm488/holm-packaged-apps/jsoncrack@jsoncrack/v5.0.0-holm.1 \
+  --host jsoncrack.holm.localhost
 ```
 
-Replace `@my-node` with your Holm peer and `jsoncrack.example.com` with a hostname available on that node. Open the URL that Holm reports. No source checkout, Node.js, or build step is required for this install.
+Open `http://jsoncrack.holm.localhost` on your local node’s port, or use the URL Holm reports. No source checkout, Node.js, or build step is required for this install.
 
 ## Build and verify from source
 
